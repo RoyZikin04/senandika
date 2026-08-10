@@ -46,11 +46,6 @@ export function getCurrentUser() {
   const user = localStorage.getItem("rk_current_user");
   return user ? JSON.parse(user) : null;
 }
-
-export function getCurrentUser() {
-  const user = localStorage.getItem("rk_current_user");
-  return user ? JSON.parse(user) : null;
-}
   
 export function setCurrentUser(user) {
   if (user) {
