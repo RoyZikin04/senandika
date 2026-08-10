@@ -208,7 +208,7 @@ export default function Login() {
       <div className="w-full max-w-md p-8 bg-white dark:bg-[#1A1A1A] rounded-2xl shadow-sm border border-stone-200 dark:border-stone-800 transition-colors duration-300">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-serif text-[#8B5E3C] dark:text-[#C9A27C] mb-2 tracking-tight font-bold">RuangKata</h1>
-          <p className="text-stone-500 dark:text-stone-400 font-serif text-lg italic">Rumah Digital untuk Puisi.</p>
+          <p className="text-stone-500 dark:text-stone-400 font-serif text-lg italic">Rumah Digital untuk Cerita.</p>
         </div>
 
         {error && (

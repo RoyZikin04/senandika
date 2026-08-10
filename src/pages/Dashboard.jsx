@@ -29,10 +29,10 @@ export default function Dashboard() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12">
           <div>
             <h1 className="text-3xl font-serif font-bold text-stone-900 dark:text-stone-100 mb-2">
-              Beranda Penyair
+              Beranda Penulis
             </h1>
             <p className="text-stone-500 dark:text-stone-400 text-sm">
-              Selamat datang kembali, <span className="font-bold text-[#8B5E3C] dark:text-[#C9A27C]">{currentUser?.name}</span>. Kelola bait-bait inspirasimu di sini.
+              Selamat datang kembali, <span className="font-bold text-[#8B5E3C] dark:text-[#C9A27C]">{currentUser?.name}</span>. Kelola cerita dan ide terbaikmu di sini.
             </p>
           </div>
           
@@ -41,7 +41,7 @@ export default function Dashboard() {
             className="inline-flex items-center gap-2 bg-[#8B5E3C] hover:bg-[#704B30] dark:bg-[#C9A27C] dark:hover:bg-[#DEB887] text-white dark:text-[#1A1A1A] px-6 py-3 rounded-full font-bold text-xs uppercase tracking-widest transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
           >
             <Plus className="h-4 w-4" />
-            Tulis Puisi Baru
+            Tulis Cerita Baru
           </Link>
         </div>
 
@@ -53,7 +53,7 @@ export default function Dashboard() {
             </div>
             <div>
               <span className="block text-2xl font-bold font-sans text-stone-900 dark:text-stone-100">{myPoems.length}</span>
-              <span className="text-xs text-stone-500 uppercase tracking-widest font-bold">Total Puisi</span>
+              <span className="text-xs text-stone-500 uppercase tracking-widest font-bold">Total Cerita</span>
             </div>
           </div>
           
@@ -81,7 +81,7 @@ export default function Dashboard() {
         {/* Poems Management List */}
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[2rem] border border-stone-100 dark:border-stone-800 shadow-sm overflow-hidden">
           <div className="px-8 py-6 border-b border-stone-100 dark:border-stone-800 bg-stone-50 dark:bg-[#151515] flex justify-between items-center">
-            <h2 className="font-serif font-bold text-stone-900 dark:text-stone-100 text-lg">Daftar Puisi Anda</h2>
+            <h2 className="font-serif font-bold text-stone-900 dark:text-stone-100 text-lg">Daftar Cerita Anda</h2>
           </div>
           
           {myPoems.length > 0 ? (
@@ -115,7 +115,7 @@ export default function Dashboard() {
                     <Link
                       to={`/dashboard/poems/edit/${poem.slug}`}
                       className="p-3 bg-stone-50 dark:bg-[#151515] text-stone-600 dark:text-stone-400 hover:bg-[#8B5E3C] hover:text-white dark:hover:bg-[#C9A27C] dark:hover:text-[#1A1A1A] rounded-full transition-all border border-stone-200 dark:border-stone-800 shadow-sm"
-                      title="Edit Puisi"
+                      title="Edit Cerita"
                     >
                       <Edit2 className="h-4 w-4" />
                     </Link>
@@ -134,7 +134,7 @@ export default function Dashboard() {
           ) : (
             <div className="p-16 text-center">
               <p className="text-stone-500 dark:text-stone-400 font-serif italic mb-6">
-                Anda belum menulis puisi apapun. Mulailah merangkai karya pertamamu!
+                Anda belum menulis cerita apapun. Mulailah merangkai karya pertamamu!
               </p>
               <Link
                 to="/dashboard/poems/create"

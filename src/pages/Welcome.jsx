@@ -42,7 +42,7 @@ export default function Welcome() {
           {currentUser && (
             <section>
               <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">Dari Penyair yang Kamu Ikuti</h2>
+                <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">Dari Penulis yang Kamu Ikuti</h2>
               </div>
               
               {followingPoems.length > 0 ? (
@@ -92,8 +92,8 @@ export default function Welcome() {
                   <div className="w-16 h-16 bg-stone-50 dark:bg-[#151515] rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner border border-stone-100 dark:border-stone-800">
                     <UserPlus className="w-8 h-8 text-stone-300 dark:text-stone-600" />
                   </div>
-                  <p className="text-stone-600 dark:text-stone-400 font-serif italic text-lg mb-6">Ikuti penyair untuk melihat karya mereka secara eksklusif di sini.</p>
-                  <Link to="/writers" className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B5E3C] dark:bg-[#C9A27C] text-white dark:text-[#1A1A1A] rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all uppercase tracking-widest text-[10px]">Temukan Penyair</Link>
+                  <p className="text-stone-600 dark:text-stone-400 font-serif italic text-lg mb-6">Ikuti penulis untuk melihat karya mereka secara eksklusif di sini.</p>
+                  <Link to="/writers" className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B5E3C] dark:bg-[#C9A27C] text-white dark:text-[#1A1A1A] rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all uppercase tracking-widest text-[10px]">Temukan Penulis</Link>
                 </div>
               )}
             </section>
@@ -102,7 +102,7 @@ export default function Welcome() {
           {/* Section: Puisi Terbaru */}
           <section>
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">Puisi Terbaru</h2>
+              <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">Cerita Terbaru</h2>
             </div>
 
             {latestPoems.length > 0 ? (
@@ -156,7 +156,7 @@ export default function Welcome() {
               </div>
             ) : (
               <div className="py-20 text-center bg-white dark:bg-[#1A1A1A] rounded-[3rem] border border-stone-100 dark:border-stone-800 shadow-sm">
-                <p className="text-xl font-serif text-stone-500 dark:text-stone-400 italic">Belum ada puisi yang dipublikasikan.</p>
+                <p className="text-xl font-serif text-stone-500 dark:text-stone-400 italic">Belum ada cerita yang dipublikasikan.</p>
               </div>
             )}
           </section>
@@ -169,7 +169,7 @@ export default function Welcome() {
           <section>
             <h2 className="text-xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA] mb-6 flex items-center gap-2">
               <span className="text-[#8B5E3C] dark:text-[#C9A27C] font-serif">&#10022;</span>
-              Puisi Populer
+              Cerita Populer
             </h2>
             <div className="space-y-4">
               {popularPoems.map((poem) => (
@@ -200,7 +200,7 @@ export default function Welcome() {
           <section>
             <h2 className="text-xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA] mb-6 flex items-center gap-2">
               <span className="text-[#8B5E3C] dark:text-[#C9A27C] font-serif">&#10038;</span>
-              Penyair Terpopuler
+              Penulis Terpopuler
             </h2>
             <div className="space-y-4">
               {writers.map((writer) => {
@@ -232,13 +232,13 @@ export default function Welcome() {
               })}
             </div>
             <div className="mt-8 pt-6 border-t border-stone-100 dark:border-stone-800 text-center">
-              <Link to="/writers" className="text-[10px] font-bold text-[#8B5E3C] dark:text-[#C9A27C] hover:underline uppercase tracking-widest">Lihat Semua Penyair</Link>
+              <Link to="/writers" className="text-[10px] font-bold text-[#8B5E3C] dark:text-[#C9A27C] hover:underline uppercase tracking-widest">Lihat Semua Penulis</Link>
             </div>
           </section>
 
           {/* Footer Compact */}
           <div className="pt-12 text-center">
-            <p className="text-[10px] text-stone-400 font-bold uppercase tracking-widest">&copy; 2026 RuangKata Poetry Platform</p>
+            <p className="text-[10px] text-stone-400 font-bold uppercase tracking-widest">&copy; 2026 RuangKata Platform Cerita</p>
           </div>
 
         </aside>

@@ -9,11 +9,11 @@
             <!-- Main Feed (Left Column) -->
             <div class="lg:w-2/3 space-y-16">
                 
-                <!-- Section 3: Puisi dari Penyair yang Diikuti (Conditional) -->
+                <!-- Section 3: Cerita dari Penulis yang Diikuti (Conditional) -->
                 @auth
                     <section>
                         <div class="flex items-center justify-between mb-8">
-                            <h2 class="text-2xl md:text-3xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">Dari Penyair yang Kamu Ikuti</h2>
+                            <h2 class="text-2xl md:text-3xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">Dari Penulis yang Kamu Ikuti</h2>
                         </div>
                         
                         @if($followingPoems->count() > 0)
@@ -68,17 +68,17 @@
                                 <div class="w-16 h-16 bg-stone-50 dark:bg-[#151515] rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner border border-stone-100 dark:border-stone-800">
                                     <svg class="w-8 h-8 text-stone-300 dark:text-stone-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
                                 </div>
-                                <p class="text-stone-600 dark:text-stone-400 font-serif italic text-lg mb-6">Ikuti penyair untuk melihat karya mereka secara eksklusif di sini.</p>
-                                <a href="{{ route('writers.index') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-[#8B5E3C] dark:bg-[#C9A27C] text-white dark:text-[#1A1A1A] rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all uppercase tracking-widest text-[10px]">Temukan Penyair</a>
+                                <p class="text-stone-600 dark:text-stone-400 font-serif italic text-lg mb-6">Ikuti penulis untuk melihat karya mereka secara eksklusif di sini.</p>
+                                <a href="{{ route('writers.index') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-[#8B5E3C] dark:bg-[#C9A27C] text-white dark:text-[#1A1A1A] rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all uppercase tracking-widest text-[10px]">Temukan Penulis</a>
                             </div>
                         @endif
                     </section>
                 @endauth
 
-                <!-- Section 1: Puisi Terbaru -->
+                <!-- Section 1: Cerita Terbaru -->
                 <section>
                     <div class="flex items-center justify-between mb-8">
-                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">Puisi Terbaru</h2>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">Cerita Terbaru</h2>
                     </div>
 
                     @if($latestPoems->count() > 0)
@@ -139,7 +139,7 @@
                         </div>
                     @else
                         <div class="py-20 text-center bg-white dark:bg-[#1A1A1A] rounded-[3rem] border border-stone-100 dark:border-stone-800 shadow-sm">
-                            <p class="text-xl font-serif text-stone-500 dark:text-stone-400 italic">Belum ada puisi yang dipublikasikan.</p>
+                            <p class="text-xl font-serif text-stone-500 dark:text-stone-400 italic">Belum ada cerita yang dipublikasikan.</p>
                         </div>
                     @endif
                 </section>
@@ -148,11 +148,11 @@
             <!-- Sidebar (Right Column) -->
             <aside class="lg:w-1/3 space-y-12">
                 
-                <!-- Section 2: Puisi Populer -->
+                <!-- Section 2: Cerita Populer -->
                 <section>
                     <h2 class="text-xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA] mb-6 flex items-center gap-2">
                         <svg class="w-5 h-5 text-[#8B5E3C] dark:text-[#C9A27C]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd"/></svg>
-                        Puisi Populer
+                        Cerita Populer
                     </h2>
                     <div class="space-y-4">
                         @foreach($popularPoems as $poem)
@@ -179,11 +179,11 @@
                     </div>
                 </section>
 
-                <!-- Section 4: Sidebar Penyair -->
+                <!-- Section 4: Sidebar Penulis -->
                 <section>
                     <h2 class="text-xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA] mb-6 flex items-center gap-2">
                         <svg class="w-5 h-5 text-[#8B5E3C] dark:text-[#C9A27C]" fill="currentColor" viewBox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3.005 3.005 0 013.75-2.906z"/></svg>
-                        Penyair Populer
+                        Penulis Populer
                     </h2>
                     <div class="space-y-4">
                         @foreach($topWriters as $writer)
@@ -220,7 +220,7 @@
                         @endforeach
                     </div>
                     <div class="mt-8 pt-6 border-t border-stone-100 dark:border-stone-800 text-center">
-                        <a href="{{ route('writers.index') }}" class="text-[10px] font-bold text-[#8B5E3C] dark:text-[#C9A27C] hover:underline uppercase tracking-widest">Lihat Semua Penyair</a>
+                        <a href="{{ route('writers.index') }}" class="text-[10px] font-bold text-[#8B5E3C] dark:text-[#C9A27C] hover:underline uppercase tracking-widest">Lihat Semua Penulis</a>
                     </div>
                 </section>
 

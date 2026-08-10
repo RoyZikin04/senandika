@@ -33,7 +33,7 @@ export default function PoemEdit() {
     if (poem && editorRef.current && !quillInstance.current) {
       quillInstance.current = new window.Quill(editorRef.current, {
         theme: 'snow',
-        placeholder: 'Tuliskan bait-bait puisimu di sini...',
+        placeholder: 'Tuliskan kisahmu di sini...',
         modules: {
           toolbar: [
             ['bold', 'italic', 'underline', 'strike'],
@@ -54,7 +54,7 @@ export default function PoemEdit() {
   const handleSave = (e) => {
     e.preventDefault();
     if (!title.trim() || !content.trim()) {
-      alert('Judul dan konten puisi wajib diisi!');
+      alert('Judul dan isi cerita wajib diisi!');
       return;
     }
     const saved = savePoem({ ...poem, title, category_id: categoryId, excerpt, content, status });
@@ -84,16 +84,16 @@ export default function PoemEdit() {
           {/* Form Editor */}
           <div className="lg:w-1/2 space-y-8">
             <div className="bg-white dark:bg-[#1A1A1A] rounded-[2rem] p-8 shadow-sm border border-stone-100 dark:border-stone-800">
-              <h2 className="text-2xl font-serif font-bold text-stone-900 dark:text-stone-100 mb-6">Edit Puisi</h2>
+              <h2 className="text-2xl font-serif font-bold text-stone-900 dark:text-stone-100 mb-6">Edit Cerita</h2>
               
               <form onSubmit={handleSave} className="space-y-6">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Judul Puisi</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Judul Cerita</label>
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="Masukkan judul puisi indahmu..."
+                    placeholder="Masukkan judul cerita yang menarik..."
                     className="w-full bg-stone-50 dark:bg-[#151515] border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#C9A27C] text-[#1A1A1A] dark:text-[#EAEAEA]"
                     required
                   />
@@ -117,14 +117,14 @@ export default function PoemEdit() {
                   <textarea
                     value={excerpt}
                     onChange={(e) => setExcerpt(e.target.value)}
-                    placeholder="Bait pembuka atau gambaran singkat puisi..."
+                    placeholder="Pembuka atau gambaran singkat cerita..."
                     rows={2}
                     className="w-full bg-stone-50 dark:bg-[#151515] border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#C9A27C] text-[#1A1A1A] dark:text-[#EAEAEA] resize-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Isi Puisi</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Isi Cerita</label>
                   <div className="bg-stone-50 dark:bg-[#151515] border border-stone-200 dark:border-stone-800 rounded-xl overflow-hidden">
                     <div ref={editorRef} className="text-[#1A1A1A] dark:text-[#EAEAEA]" />
                   </div>
@@ -162,7 +162,7 @@ export default function PoemEdit() {
                   type="submit"
                   className="w-full py-4 bg-[#8B5E3C] hover:bg-[#704B30] dark:bg-[#C9A27C] dark:hover:bg-[#DEB887] text-white dark:text-[#1A1A1A] rounded-xl font-bold text-xs uppercase tracking-widest shadow-md hover:shadow-lg transition-all cursor-pointer"
                 >
-                  Perbarui Puisi
+                  Perbarui Cerita
                 </button>
               </form>
             </div>
@@ -192,7 +192,7 @@ export default function PoemEdit() {
                 />
               ) : (
                 <div className="text-center py-20 text-stone-400 dark:text-stone-600 font-serif italic text-lg">
-                  Mulai menulis di editor untuk melihat pratinjau puisi indahmu di sini...
+                  Mulai menulis di editor untuk melihat pratinjau cerita Anda di sini...
                 </div>
               )}
             </div>

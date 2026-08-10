@@ -217,7 +217,7 @@
             
             <div class="bg-white dark:bg-[#1A1A1A] rounded-[2rem] shadow-2xl w-full max-w-md relative z-10 overflow-hidden transform transition-all" @click.stop x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100">
                 <div class="px-6 py-4 border-b border-stone-100 dark:border-stone-800 flex justify-between items-center bg-stone-50 dark:bg-[#151515]">
-                    <h3 class="font-bold text-[#1A1A1A] dark:text-[#EAEAEA] uppercase tracking-widest text-sm">Menyukai Puisi Ini</h3>
+                    <h3 class="font-bold text-[#1A1A1A] dark:text-[#EAEAEA] uppercase tracking-widest text-sm">Menyukai Cerita Ini</h3>
                     <button @click="likersModalOpen = false" class="text-stone-400 hover:text-[#1A1A1A] dark:hover:text-[#EAEAEA] transition-colors p-1 bg-white dark:bg-[#1A1A1A] rounded-full shadow-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>

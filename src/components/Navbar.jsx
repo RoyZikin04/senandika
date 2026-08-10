@@ -44,8 +44,8 @@ export default function Navbar() {
 
   const menuItems = [
     { name: 'Beranda', path: '/' },
-    { name: 'Puisi', path: '/poems' },
-    { name: 'Penyair', path: '/writers' },
+    { name: 'Cerita', path: '/poems' },
+    { name: 'Penulis', path: '/writers' },
   ];
 
   const isActive = (path) => {
@@ -95,7 +95,7 @@ export default function Navbar() {
                       : 'text-stone-600 dark:text-stone-400 hover:text-[#8B5E3C] dark:hover:text-[#C9A27C]'
                   }`}
                 >
-                  Beranda Penyair
+                  Beranda Penulis
                   <span
                     className={`absolute left-0 bottom-0 h-0.5 w-full bg-[#8B5E3C] dark:bg-[#C9A27C] transform transition-transform duration-300 ease-in-out ${
                       location.pathname.startsWith('/dashboard') && !location.pathname.includes('/profile') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
@@ -187,7 +187,7 @@ export default function Navbar() {
                       : 'text-stone-600 dark:text-stone-400 hover:text-[#8B5E3C] dark:hover:text-[#C9A27C] hover:bg-stone-50 dark:hover:bg-[#202020]'
                   }`}
                 >
-                  Beranda Penyair
+                  Beranda Penulis
                 </Link>
                 <Link
                   to="/dashboard/profile"

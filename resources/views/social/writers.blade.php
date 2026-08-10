@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Para Penyair - RuangKata')
+@section('title', 'Para Penulis - RuangKata')
 
 @section('content')
     <div class="bg-[#FDFCFB] dark:bg-gray-950 border-b border-gray-100 dark:border-gray-900 py-16 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 class="text-4xl md:text-5xl font-serif text-gray-900 dark:text-gray-100 tracking-tight mb-4">Ruang Para Penyair</h1>
+            <h1 class="text-4xl md:text-5xl font-serif text-gray-900 dark:text-gray-100 tracking-tight mb-4">Ruang Para Penulis</h1>
             <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto font-serif italic text-lg leading-relaxed">
-                Menemukan jiwa-jiwa yang merangkai kata menjadi bait doa dan senandika.
+                Menemukan penulis yang merangkai kisah dan emosi menjadi cerpen yang hidup.
             </p>
         </div>
     </div>
@@ -35,7 +35,7 @@
                         </h2>
                         
                         <div class="flex items-center gap-4 text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">
-                            <span>{{ $writer->poems_count }} Puisi</span>
+                            <span>{{ $writer->poems_count }} Cerita</span>
                             <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-600"></span>
                             <span>{{ $writer->followers_count }} Pengikut</span>
                         </div>
@@ -54,7 +54,7 @@
                                     <form action="{{ route('authors.' . (auth()->user()->isFollowing($writer) ? 'unfollow' : 'follow'), $writer->id) }}" method="POST" class="w-full">
                                         @csrf
                                         <button type="submit" class="w-full py-2.5 text-xs font-bold uppercase tracking-widest transition-colors {{ auth()->user()->isFollowing($writer) ? 'text-gray-400 hover:text-red-500' : 'text-amber-600 hover:text-amber-700' }}">
-                                            {{ auth()->user()->isFollowing($writer) ? 'Berhenti Mengikuti' : 'Ikuti Penyair' }}
+                                            {{ auth()->user()->isFollowing($writer) ? 'Berhenti Mengikuti' : 'Ikuti Penulis' }}
                                         </button>
                                     </form>
                                 @endif
@@ -69,9 +69,9 @@
             </div>
         @else
             <div class="py-24 text-center bg-white dark:bg-gray-800 rounded-2xl border-2 border-dashed border-gray-100 dark:border-gray-700">
-                <p class="text-xl font-serif text-gray-500 italic">Belum ada penyair yang mempublikasikan puisi.</p>
+                <p class="text-xl font-serif text-gray-500 italic">Belum ada penulis yang mempublikasikan cerita.</p>
                 <a href="{{ route('login') }}" class="mt-6 inline-block bg-amber-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-amber-700 transition-all">
-                    Jadilah Penyair Pertama
+                    Jadilah Penulis Pertama
                 </a>
             </div>
         @endif

@@ -13,8 +13,8 @@
                 @php
                     $menuItems = [
                         ['name' => 'Beranda', 'route' => 'home'],
-                        ['name' => 'Puisi', 'route' => 'poems.index'],
-                        ['name' => 'Penyair', 'route' => 'writers.index'],
+                        ['name' => 'Cerita', 'route' => 'poems.index'],
+                        ['name' => 'Penulis', 'route' => 'writers.index'],
                     ];
                 @endphp
 
@@ -31,7 +31,7 @@
                     <a href="{{ route('dashboard') }}" 
                        class="group relative py-2 text-sm font-bold transition duration-300 ease-in-out
                        {{ request()->routeIs('dashboard') ? 'text-[#8B5E3C] dark:text-[#C9A27C]' : 'text-stone-600 dark:text-stone-400 hover:text-[#8B5E3C] dark:hover:text-[#C9A27C]' }}">
-                        Beranda Penyair
+                        Beranda Penulis
                         <span class="absolute left-0 bottom-0 h-0.5 w-full bg-[#8B5E3C] dark:bg-[#C9A27C] transform transition-transform duration-300 ease-in-out {{ request()->routeIs('dashboard') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' }}"></span>
                     </a>
                     <a href="{{ route('dashboard.profile.edit') }}" 
@@ -81,7 +81,7 @@
                 <a href="{{ route('dashboard') }}" 
                    class="block px-3 py-2 rounded-md text-base font-bold transition-colors
                    {{ request()->routeIs('dashboard') ? 'text-[#8B5E3C] dark:text-[#C9A27C] bg-[#8B5E3C]/5 dark:bg-[#C9A27C]/5' : 'text-stone-600 dark:text-stone-400 hover:text-[#8B5E3C] dark:hover:text-[#C9A27C] hover:bg-stone-50 dark:hover:bg-[#202020]' }}">
-                    Beranda Penyair
+                    Beranda Penulis
                 </a>
                 <a href="{{ route('dashboard.profile.edit') }}" 
                    class="block px-3 py-2 rounded-md text-base font-bold transition-colors

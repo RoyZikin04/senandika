@@ -12,46 +12,55 @@ class HomeController extends Controller
 {
     public function index()
     {
-        // 1. Puisi Terbaru (Paginated)
-        $latestPoems = Poem::where('status', 'published')
-            ->with(['user', 'category'])
-            ->withCount('likes')
-            ->latest()
-            ->paginate(10);
-
-        // 2. Puisi Populer
-        $popularPoems = Poem::where('status', 'published')
-            ->with(['user'])
-            ->withCount('likes')
-            ->orderByDesc('likes_count')
-            ->orderByDesc('views')
-            ->take(5)
-            ->get();
-
-        // 3. Puisi dari Penyair yang Diikuti
-        $followingPoems = collect();
-        if (auth()->check()) {
-            $followingIds = auth()->user()->following()->pluck('users.id');
-            $followingPoems = Poem::whereIn('user_id', $followingIds)
-                ->where('status', 'published')
+        try {
+            // 1. Cerita Terbaru (Paginated)
+            $latestPoems = Poem::where('status', 'published')
                 ->with(['user', 'category'])
                 ->withCount('likes')
                 ->latest()
+                ->paginate(10);
+
+            // 2. Cerita Populer
+            $popularPoems = Poem::where('status', 'published')
+                ->with(['user'])
+                ->withCount('likes')
+                ->orderByDesc('likes_count')
+                ->orderByDesc('views')
                 ->take(5)
                 ->get();
+
+            // 3. Cerita dari Penulis yang Diikuti
+            $followingPoems = collect();
+            if (auth()->check()) {
+                $followingIds = auth()->user()->following()->pluck('users.id');
+                $followingPoems = Poem::whereIn('user_id', $followingIds)
+                    ->where('status', 'published')
+                    ->with(['user', 'category'])
+                    ->withCount('likes')
+                    ->latest()
+                    ->take(5)
+                    ->get();
+            }
+
+            // 4. Sidebar: Penulis Populer
+            $topWriters = User::withCount('followers')
+                ->where('role', 'writer')
+                ->orderByDesc('followers_count')
+                ->take(5)
+                ->get();
+        } catch (\Throwable $e) {
+            logger()->warning('Home page data unavailable, using empty fallback', ['exception' => $e->getMessage()]);
+
+            $latestPoems = collect();
+            $popularPoems = collect();
+            $followingPoems = collect();
+            $topWriters = collect();
         }
 
-        // 4. Sidebar: Penyair Populer
-        $topWriters = User::withCount('followers')
-            ->where('role', 'writer')
-            ->orderByDesc('followers_count')
-            ->take(5)
-            ->get();
-
         return view('welcome', compact(
-            'latestPoems', 
-            'popularPoems', 
-            'followingPoems', 
+            'latestPoems',
+            'popularPoems',
+            'followingPoems',
             'topWriters'
         ));
     }

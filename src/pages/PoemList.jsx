@@ -31,7 +31,7 @@ export default function PoemList() {
           <span className="text-xs font-bold text-[#8B5E3C] dark:text-[#C9A27C] uppercase tracking-[0.3em] mb-4 block bg-[#8B5E3C]/10 dark:bg-[#C9A27C]/10 inline-block px-4 py-1.5 rounded-full">Katalog Karya</span>
           <h1 className="text-4xl md:text-5xl font-serif text-[#1A1A1A] dark:text-[#EAEAEA] tracking-tight mb-6 transition-colors font-bold">RuangKata Semesta</h1>
           <p className="text-stone-500 dark:text-stone-400 max-w-xl mx-auto font-serif italic text-lg leading-relaxed">
-            Menelusuri rimba aksara, menemukan kedamaian dalam setiap bait rima.
+            Menelusuri dunia kisah pendek, menemukan emosi dan suasana dalam setiap cerita.
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export default function PoemList() {
           <div className="relative w-full md:w-80">
             <input
               type="text"
-              placeholder="Cari puisi atau penyair..."
+              placeholder="Cari cerita atau penulis..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-stone-50 dark:bg-[#151515] text-[#1A1A1A] dark:text-[#EAEAEA] border border-stone-100 dark:border-stone-800 rounded-full py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:border-[#8B5E3C] dark:focus:border-[#C9A27C] transition-all"
@@ -128,7 +128,7 @@ export default function PoemList() {
           </div>
         ) : (
           <div className="py-20 text-center bg-white dark:bg-[#1A1A1A] rounded-[3rem] border border-stone-100 dark:border-stone-800 shadow-sm">
-            <p className="text-xl font-serif text-stone-500 dark:text-stone-400 italic">Tidak ada puisi yang sesuai dengan pencarian Anda.</p>
+            <p className="text-xl font-serif text-stone-500 dark:text-stone-400 italic">Tidak ada cerita yang sesuai dengan pencarian Anda.</p>
           </div>
         )}
 

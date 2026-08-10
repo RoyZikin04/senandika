@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Puisi Saya')
+@section('title', 'Cerita Saya')
 @section('header', 'Arsip Anda')
 
 @push('header-actions')
@@ -8,14 +8,14 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
         </svg>
-        Puisi Baru
+        Cerita Baru
     </a>
 @endpush
 
 @section('content')
     <div class="mb-8">
         <div class="flex items-center gap-4 text-sm font-medium">
-            <a href="{{ route('dashboard.poems.index') }}" class="px-4 py-2 rounded-full transition-all {{ !request('status') ? 'bg-white dark:bg-[#151515] text-[#8B5E3C] dark:text-[#C9A27C] shadow-sm' : 'text-stone-500 hover:text-stone-700' }}">Semua Puisi</a>
+            <a href="{{ route('dashboard.poems.index') }}" class="px-4 py-2 rounded-full transition-all {{ !request('status') ? 'bg-white dark:bg-[#151515] text-[#8B5E3C] dark:text-[#C9A27C] shadow-sm' : 'text-stone-500 hover:text-stone-700' }}">Semua Cerita</a>
             <a href="{{ route('dashboard.poems.index', ['status' => 'published']) }}" class="px-4 py-2 rounded-full transition-all {{ request('status') === 'published' ? 'bg-white dark:bg-[#151515] text-[#8B5E3C] dark:text-[#C9A27C] shadow-sm' : 'text-stone-500 hover:text-stone-700' }}">Terbit</a>
             <a href="{{ route('dashboard.poems.index', ['status' => 'draft']) }}" class="px-4 py-2 rounded-full transition-all {{ request('status') === 'draft' ? 'bg-white dark:bg-[#151515] text-[#8B5E3C] dark:text-[#C9A27C] shadow-sm' : 'text-stone-500 hover:text-stone-700' }}">Draf</a>
         </div>
@@ -124,10 +124,10 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                 </div>
-                <h3 class="text-2xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA] mb-2 transition-colors">Tidak ada puisi ditemukan</h3>
-                <p class="text-stone-500 dark:text-stone-400 mb-8 max-w-sm mx-auto italic font-serif transition-colors">Arsip Anda saat ini adalah taman yang sunyi. Mungkin saatnya membiarkan tinta berkembang.</p>
+                <h3 class="text-2xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA] mb-2 transition-colors">Tidak ada cerita ditemukan</h3>
+                <p class="text-stone-500 dark:text-stone-400 mb-8 max-w-sm mx-auto italic font-serif transition-colors">Arsip Anda saat ini masih kosong. Mungkin saatnya menulis kisah pertama.</p>
                 <a href="{{ route('dashboard.poems.create') }}" class="px-8 py-3 bg-[#8B5E3C] dark:bg-[#C9A27C] text-white dark:text-[#1A1A1A] rounded-xl font-bold shadow-sm hover:opacity-90 transition-all uppercase tracking-widest text-xs">
-                    Tulis Puisi Pertama
+                    Tulis Cerita Pertama
                 </a>
             </div>
         @endif

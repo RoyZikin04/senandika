@@ -67,12 +67,12 @@ export default function PoemDetail() {
     if (navigator.share) {
       navigator.share({
         title: `${poem.title} oleh ${poem.writer.name}`,
-        text: `Baca puisi "${poem.title}" di RuangKata.`,
+        text: `Baca cerita "${poem.title}" di RuangKata.`,
         url: window.location.href
       }).catch(console.error);
     } else {
       navigator.clipboard.writeText(window.location.href).then(() => {
-        alert('Tautan puisi berhasil disalin ke clipboard!');
+        alert('Tautan cerita berhasil disalin ke clipboard!');
       });
     }
   };
@@ -284,7 +284,7 @@ export default function PoemDetail() {
           
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[2rem] shadow-2xl w-full max-w-md relative z-10 overflow-hidden transform transition-all">
             <div className="px-6 py-4 border-b border-stone-100 dark:border-stone-800 flex justify-between items-center bg-stone-50 dark:bg-[#151515]">
-              <h3 className="font-bold text-[#1A1A1A] dark:text-[#EAEAEA] uppercase tracking-widest text-sm">Menyukai Puisi Ini</h3>
+              <h3 className="font-bold text-[#1A1A1A] dark:text-[#EAEAEA] uppercase tracking-widest text-sm">Menyukai Cerita Ini</h3>
               <button onClick={() => setLikersModalOpen(false)} className="text-stone-400 hover:text-[#1A1A1A] dark:hover:text-[#EAEAEA] transition-colors p-1 bg-white dark:bg-[#1A1A1A] rounded-full shadow-sm cursor-pointer">
                 <X className="h-5 w-5" />
               </button>
@@ -297,7 +297,7 @@ export default function PoemDetail() {
                   </div>
                   <div>
                     <h4 className="font-bold text-sm text-[#1A1A1A] dark:text-[#EAEAEA]">{liker.name}</h4>
-                    <p className="text-[10px] text-stone-500 uppercase tracking-widest mt-0.5">Penyair</p>
+                    <p className="text-[10px] text-stone-500 uppercase tracking-widest mt-0.5">Penulis</p>
                   </div>
                 </div>
               ))}

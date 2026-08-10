@@ -18,7 +18,7 @@
     <div class="w-full max-w-md p-8 bg-white rounded-2xl shadow-sm border border-stone-200">
         <div class="text-center mb-8">
             <h1 class="text-4xl font-serif text-[#8B5E3C] mb-2 tracking-tight">RuangKata</h1>
-            <p class="text-stone-500 font-serif text-lg italic">Rumah Digital untuk Puisi.</p>
+            <p class="text-stone-500 font-serif text-lg italic">Rumah Digital untuk Cerita.</p>
         </div>
 
         @if(session('error'))

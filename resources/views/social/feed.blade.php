@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Beranda Puisi Anda')
+@section('title', 'Beranda Cerita Anda')
 
 @section('content')
     <div class="bg-white dark:bg-[#151515] border-b border-stone-200 dark:border-stone-800 py-16 md:py-24 transition-colors duration-300">
@@ -54,7 +54,7 @@
                             <!-- Footer/Actions -->
                             <div class="flex items-center justify-between relative z-10 pt-6 border-t border-stone-100 dark:border-stone-800/60 mt-auto">
                                 <a href="{{ route('poems.show', $poem->slug) }}" class="inline-flex items-center gap-2 text-xs md:text-sm font-bold text-[#8B5E3C] dark:text-[#C9A27C] hover:text-[#704B30] dark:hover:text-[#DEB887] transition-colors uppercase tracking-wider bg-[#8B5E3C]/5 dark:bg-[#C9A27C]/5 px-4 py-2 rounded-full">
-                                    Baca Puisi
+                                    Baca Cerita
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                                 </a>
                                 
@@ -90,7 +90,7 @@
                         <svg class="w-12 h-12 text-stone-300 dark:text-stone-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
                     </div>
                     <h3 class="text-3xl font-serif font-bold text-[#1A1A1A] dark:text-[#EAEAEA] mb-4">Beranda Anda masih sunyi</h3>
-                    <p class="text-stone-500 dark:text-stone-400 mb-10 font-serif italic text-lg max-w-sm mx-auto">Ikuti penyair lain untuk mengisi ruang ini dengan bait-bait terbaru mereka.</p>
+                    <p class="text-stone-500 dark:text-stone-400 mb-10 font-serif italic text-lg max-w-sm mx-auto">Ikuti penulis lain untuk mengisi ruang ini dengan cerita terbaru mereka.</p>
                     <a href="{{ route('writers.index') }}" class="inline-flex items-center gap-3 px-8 py-4 bg-[#8B5E3C] dark:bg-[#C9A27C] text-white dark:text-[#1A1A1A] rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all uppercase tracking-widest text-xs">
                         Jelajahi Kolektif
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

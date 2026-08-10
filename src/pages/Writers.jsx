@@ -38,9 +38,9 @@ export default function Writers() {
     <div className="min-h-screen bg-[#F8F6F2] dark:bg-[#0F0F0F] transition-colors duration-300">
       <div className="bg-[#FDFCFB] dark:bg-gray-950 border-b border-gray-100 dark:border-gray-900 py-16 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-serif text-gray-900 dark:text-gray-100 tracking-tight mb-4 font-bold">Ruang Para Penyair</h1>
+          <h1 className="text-4xl md:text-5xl font-serif text-gray-900 dark:text-gray-100 tracking-tight mb-4 font-bold">Ruang Para Penulis</h1>
           <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto font-serif italic text-lg leading-relaxed">
-            Menemukan jiwa-jiwa yang merangkai kata menjadi bait doa dan senandika.
+            Menemukan penulis yang merangkai kisah dan emosi menjadi cerpen yang hidup.
           </p>
         </div>
       </div>
@@ -63,7 +63,7 @@ export default function Writers() {
                   </div>
                   <h2 className="text-2xl font-serif font-bold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-[#8B5E3C] dark:group-hover:text-[#C9A27C] transition-colors">{writer.name}</h2>
                   <div className="flex items-center gap-4 text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">
-                    <span>{writer.poems_count} Puisi</span>
+                    <span>{writer.poems_count} Cerita</span>
                     <span className="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-600"></span>
                     <span>{writer.followers_count} Pengikut</span>
                   </div>
@@ -76,7 +76,7 @@ export default function Writers() {
                         onClick={() => handleFollowToggle(writer.id)}
                         className={`w-full py-2.5 text-xs font-bold uppercase tracking-widest transition-colors cursor-pointer ${isFollowing ? 'text-red-500 hover:text-red-600' : 'text-[#8B5E3C] dark:text-[#C9A27C] hover:text-[#704B30]'}`}
                       >
-                        {isFollowing ? 'Berhenti Mengikuti' : 'Ikuti Penyair'}
+                        {isFollowing ? 'Berhenti Mengikuti' : 'Ikuti Penulis'}
                       </button>
                     )}
                     {isMe && (
@@ -89,7 +89,7 @@ export default function Writers() {
           </div>
         ) : (
           <div className="py-24 text-center bg-white dark:bg-gray-800 rounded-2xl border-2 border-dashed border-gray-100 dark:border-gray-700">
-            <p className="text-xl font-serif text-gray-500 italic">Belum ada penyair yang mempublikasikan puisi.</p>
+            <p className="text-xl font-serif text-gray-500 italic">Belum ada penulis yang mempublikasikan cerita.</p>
           </div>
         )}
       </div>

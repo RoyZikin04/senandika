@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Edit Puisi: ' . $poem->title)
-@section('header', 'Edit Puisi')
+@section('title', 'Edit Cerita: ' . $poem->title)
+@section('header', 'Edit Cerita')
 
 @section('content')
 <div x-data="{ 
@@ -23,8 +23,8 @@
             <div class="max-w-xl mx-auto space-y-8 pb-20">
                 <!-- Title -->
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-2">Judul Puisi</label>
-                    <input type="text" name="title" x-model="title" placeholder="Tuliskan judul puisi Anda..." 
+                    <label class="block text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-2">Judul Cerita</label>
+                    <input type="text" name="title" x-model="title" placeholder="Tuliskan judul cerita Anda..." 
                         class="w-full bg-stone-50 dark:bg-stone-900 border-stone-200 dark:border-stone-800 rounded-xl text-lg font-serif transition-colors focus:border-[#8B5E3C] dark:focus:border-[#C9A27C] focus:ring-0 placeholder-stone-400 px-4 py-3"
                         required>
                 </div>
@@ -72,7 +72,7 @@
                         content = html === '<p><br></p>' ? '' : html;
                     });
                 ">
-                    <label class="block text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-2">Isi Puisi</label>
+                    <label class="block text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-2">Isi Cerita</label>
                     <input type="hidden" name="content" :value="content" required>
                     <div class="flex-grow bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl overflow-hidden transition-colors flex flex-col">
                         <div x-ref="quillEditor" class="flex-grow font-serif text-lg leading-relaxed text-[#1A1A1A] dark:text-[#EAEAEA]"></div>
@@ -106,7 +106,7 @@
         <div class="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center bg-white dark:bg-[#151515] p-2 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-2xl z-50">
             <button type="submit" name="status" value="published" 
                 class="px-8 py-3 bg-[#8B5E3C] dark:bg-[#C9A27C] text-white dark:text-[#1A1A1A] rounded-xl font-bold text-sm shadow-sm hover:opacity-90 transition-all">
-                {{ $poem->status === 'published' ? 'Perbarui Puisi' : 'Terbitkan Puisi' }}
+                {{ $poem->status === 'published' ? 'Perbarui Cerita' : 'Terbitkan Cerita' }}
             </button>
             @if($poem->status !== 'published')
             <button type="submit" name="status" value="draft" 

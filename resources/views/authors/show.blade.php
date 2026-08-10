@@ -28,13 +28,13 @@
                             <form action="{{ route('authors.' . (auth()->user()->isFollowing($author) ? 'unfollow' : 'follow'), $author->id) }}" method="POST">
                                 @csrf
                                 <button type="submit" class="px-6 py-2 rounded-full text-sm font-bold transition-all {{ auth()->user()->isFollowing($author) ? 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-red-50 hover:text-red-600' : 'bg-amber-600 text-white hover:bg-amber-700' }}">
-                                    {{ auth()->user()->isFollowing($author) ? 'Berhenti Mengikuti' : 'Ikuti Penyair' }}
+                                    {{ auth()->user()->isFollowing($author) ? 'Berhenti Mengikuti' : 'Ikuti Penulis' }}
                                 </button>
                             </form>
                         @endif
                     @else
                         <a href="{{ route('login') }}" class="px-6 py-2 bg-amber-600 text-white rounded-full text-sm font-bold hover:bg-amber-700 transition-all">
-                            Ikuti Penyair
+                            Ikuti Penulis
                         </a>
                     @endauth
                 </div>
@@ -54,7 +54,7 @@
                     </div>
                     <div class="flex flex-col items-center md:items-start px-4 border-l border-gray-100 dark:border-gray-800">
                         <span class="text-gray-900 dark:text-gray-100 font-bold text-xl">{{ $author->poems_count }}</span>
-                        <span class="text-xs uppercase tracking-widest text-gray-400">Puisi</span>
+                        <span class="text-xs uppercase tracking-widest text-gray-400">Cerita</span>
                     </div>
                 </div>
             </div>
@@ -103,7 +103,7 @@
         <!-- List Section -->
         <section>
             <div class="flex items-center justify-between mb-8">
-                <h2 class="text-xs font-bold uppercase tracking-[0.3em] text-gray-400">Arsip Puisi</h2>
+                <h2 class="text-xs font-bold uppercase tracking-[0.3em] text-gray-400">Arsip Cerita</h2>
                 <div class="h-px flex-1 bg-gray-100 dark:bg-gray-800 ml-6"></div>
             </div>
 
@@ -112,7 +112,7 @@
                     @foreach($poems as $poem)
                         @if(!$latestPoem || $poem->id !== $latestPoem->id)
                             <article class="bg-white dark:bg-gray-800 rounded-2xl p-8 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-all group">
-                                <span class="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-4 block">{{ $poem->category->name ?? 'Puisi' }}</span>
+                                <span class="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-4 block">{{ $poem->category->name ?? 'Cerita' }}</span>
                                 
                                 <a href="{{ route('poems.show', $poem->slug) }}" class="block">
                                     <h3 class="text-xl font-serif font-bold text-gray-900 dark:text-gray-100 mb-3 group-hover:text-amber-600 transition-colors">
@@ -143,7 +143,7 @@
                 </div>
             @else
                 <div class="py-20 text-center bg-gray-50 dark:bg-gray-900/50 rounded-2xl border-2 border-dashed border-gray-100 dark:border-gray-800">
-                    <p class="font-serif italic text-gray-500">Penyair ini belum memiliki arsip puisi yang lain.</p>
+                    <p class="font-serif italic text-gray-500">Penulis ini belum memiliki arsip cerita yang lain.</p>
                 </div>
             @endif
         </section>

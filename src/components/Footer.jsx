@@ -16,8 +16,8 @@ export default function Footer() {
 
           <div className="flex space-x-8 text-xs font-bold text-stone-500 dark:text-stone-400">
             <Link to="/" className="hover:text-[#8B5E3C] dark:hover:text-[#C9A27C] transition-colors">Beranda</Link>
-            <Link to="/poems" className="hover:text-[#8B5E3C] dark:hover:text-[#C9A27C] transition-colors">Puisi</Link>
-            <Link to="/writers" className="hover:text-[#8B5E3C] dark:hover:text-[#C9A27C] transition-colors">Penyair</Link>
+            <Link to="/poems" className="hover:text-[#8B5E3C] dark:hover:text-[#C9A27C] transition-colors">Cerita</Link>
+            <Link to="/writers" className="hover:text-[#8B5E3C] dark:hover:text-[#C9A27C] transition-colors">Penulis</Link>
           </div>
         </div>
       </div>

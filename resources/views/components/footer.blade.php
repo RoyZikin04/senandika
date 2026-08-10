@@ -23,7 +23,7 @@
             <div class="mt-8 md:mt-0 flex justify-center md:justify-end md:w-1/3">
                 <p class="text-center text-sm text-stone-500 dark:text-stone-400">
                     &copy; {{ date('Y') }} RuangKata. 
-                    <span class="block sm:inline mt-1 sm:mt-0">Sebuah Rumah Digital Untuk Puisi.</span>
+                    <span class="block sm:inline mt-1 sm:mt-0">Platform membaca dan menulis cerita pendek.</span>
                 </p>
             </div>
         </div>
