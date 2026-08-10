@@ -1,5 +1,6 @@
-```js
-// Initial mock data
+// RuangKata - Local Mock Database
+// Compatible with the current Cerpen/Story UI
+
 const initialCategories = [
   { id: 1, name: "Asmara", slug: "asmara" },
   { id: 2, name: "Refleksi", slug: "refleksi" },
@@ -12,11 +13,8 @@ const initialCategories = [
 ];
 
 const initialUsers = [];
-
 const initialPoems = [];
-
 const initialLikes = [];
-
 const initialComments = [];
 
 export function initDb() {
@@ -41,12 +39,15 @@ export function initDb() {
   }
 }
 
-// Current user helpers
+// ======================================================
+// Current User
+// ======================================================
+
 export function getCurrentUser() {
   const user = localStorage.getItem("rk_current_user");
   return user ? JSON.parse(user) : null;
 }
-  
+
 export function setCurrentUser(user) {
   if (user) {
     localStorage.setItem("rk_current_user", JSON.stringify(user));
@@ -54,4 +55,351 @@ export function setCurrentUser(user) {
     localStorage.removeItem("rk_current_user");
   }
 }
-```
+
+// ======================================================
+// Users / Authentication
+// ======================================================
+
+export function getUsers() {
+  try {
+    return JSON.parse(localStorage.getItem("rk_users") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+export function loginUser(email, password) {
+  if (!email) return null;
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const users = getUsers();
+
+  let user = users.find(
+    (u) => u.email && u.email.toLowerCase() === normalizedEmail
+  );
+
+  // Existing user
+  if (user) {
+    if (user.password && password && user.password !== password) {
+      return null;
+    }
+
+    setCurrentUser(user);
+    return user;
+  }
+
+  // Register automatically when account does not exist.
+  const newUser = {
+    id: users.length > 0
+      ? Math.max(...users.map((u) => Number(u.id) || 0)) + 1
+      : 1,
+    name: normalizedEmail.split("@")[0],
+    username: normalizedEmail.split("@")[0],
+    email: normalizedEmail,
+    password: password || "password",
+    avatar: "",
+    bio: "",
+    social_links: "",
+    role: "user"
+  };
+
+  users.push(newUser);
+  localStorage.setItem("rk_users", JSON.stringify(users));
+  setCurrentUser(newUser);
+
+  return newUser;
+}
+
+// ======================================================
+// Categories
+// ======================================================
+
+export function getCategories() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("rk_categories") || "[]"
+    );
+  } catch {
+    return [];
+  }
+}
+
+// ======================================================
+// Stories / Cerpen
+// ======================================================
+
+function getPoemsStorage() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("rk_poems") || "[]"
+    );
+  } catch {
+    return [];
+  }
+}
+
+function savePoemsStorage(poems) {
+  localStorage.setItem("rk_poems", JSON.stringify(poems));
+}
+
+function createSlug(title) {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+export function getPoems() {
+  return getPoemsStorage();
+}
+
+export function savePoem(data) {
+  const currentUser = getCurrentUser();
+
+  if (!currentUser) {
+    return null;
+  }
+
+  const poems = getPoemsStorage();
+
+  const baseSlug = createSlug(data.title);
+  let slug = baseSlug || `cerita-${Date.now()}`;
+
+  let counter = 1;
+
+  while (poems.some((poem) => poem.slug === slug)) {
+    slug = `${baseSlug}-${counter}`;
+    counter++;
+  }
+
+  const newPoem = {
+    id: poems.length > 0
+      ? Math.max(...poems.map((p) => Number(p.id) || 0)) + 1
+      : 1,
+
+    user_id: currentUser.id,
+    author_id: currentUser.id,
+
+    title: data.title,
+    slug,
+
+    category_id: Number(data.category_id),
+    excerpt: data.excerpt || "",
+    content: data.content || "",
+
+    status: data.status || "published",
+
+    views: 0,
+
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+
+    published_at:
+      data.status === "published"
+        ? new Date().toISOString()
+        : null
+  };
+
+  poems.push(newPoem);
+  savePoemsStorage(poems);
+
+  return newPoem;
+}
+
+export function getMyPoems() {
+  const currentUser = getCurrentUser();
+
+  if (!currentUser) {
+    return [];
+  }
+
+  return getPoemsStorage().filter(
+    (poem) =>
+      Number(poem.user_id) === Number(currentUser.id) ||
+      Number(poem.author_id) === Number(currentUser.id)
+  );
+}
+
+export function deletePoem(id) {
+  const currentUser = getCurrentUser();
+
+  if (!currentUser) {
+    return false;
+  }
+
+  const poems = getPoemsStorage();
+
+  const target = poems.find(
+    (poem) => Number(poem.id) === Number(id)
+  );
+
+  if (!target) {
+    return false;
+  }
+
+  const isOwner =
+    Number(target.user_id) === Number(currentUser.id) ||
+    Number(target.author_id) === Number(currentUser.id);
+
+  if (!isOwner) {
+    return false;
+  }
+
+  const filtered = poems.filter(
+    (poem) => Number(poem.id) !== Number(id)
+  );
+
+  savePoemsStorage(filtered);
+
+  return true;
+}
+
+// ======================================================
+// Compatibility helpers
+// ======================================================
+
+export function getPoemBySlug(slug) {
+  return getPoemsStorage().find(
+    (poem) => poem.slug === slug
+  ) || null;
+}
+
+export function getPublishedPoems() {
+  return getPoemsStorage().filter(
+    (poem) => poem.status === "published"
+  );
+}
+
+export function toggleLike(poemId) {
+  const currentUser = getCurrentUser();
+
+  if (!currentUser) {
+    return false;
+  }
+
+  let likes = [];
+
+  try {
+    likes = JSON.parse(
+      localStorage.getItem("rk_likes") || "[]"
+    );
+  } catch {
+    likes = [];
+  }
+
+  const existingIndex = likes.findIndex(
+    (like) =>
+      Number(like.poem_id) === Number(poemId) &&
+      Number(like.user_id) === Number(currentUser.id)
+  );
+
+  if (existingIndex >= 0) {
+    likes.splice(existingIndex, 1);
+    localStorage.setItem("rk_likes", JSON.stringify(likes));
+    return false;
+  }
+
+  likes.push({
+    id: likes.length + 1,
+    poem_id: Number(poemId),
+    user_id: Number(currentUser.id)
+  });
+
+  localStorage.setItem("rk_likes", JSON.stringify(likes));
+
+  return true;
+}
+
+export function getComments(poemId) {
+  try {
+    const comments = JSON.parse(
+      localStorage.getItem("rk_comments") || "[]"
+    );
+
+    return comments.filter(
+      (comment) =>
+        Number(comment.poem_id) === Number(poemId)
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function addComment(poemId, content) {
+  const currentUser = getCurrentUser();
+
+  if (!currentUser || !content?.trim()) {
+    return null;
+  }
+
+  let comments = [];
+
+  try {
+    comments = JSON.parse(
+      localStorage.getItem("rk_comments") || "[]"
+    );
+  } catch {
+    comments = [];
+  }
+
+  const comment = {
+    id: comments.length + 1,
+    poem_id: Number(poemId),
+    user_id: Number(currentUser.id),
+    user_name: currentUser.name,
+    content: content.trim(),
+    created_at: new Date().toISOString()
+  };
+
+  comments.push(comment);
+
+  localStorage.setItem(
+    "rk_comments",
+    JSON.stringify(comments)
+  );
+
+  return comment;
+}
+
+export function deleteComment(commentId) {
+  const currentUser = getCurrentUser();
+
+  if (!currentUser) {
+    return false;
+  }
+
+  let comments = [];
+
+  try {
+    comments = JSON.parse(
+      localStorage.getItem("rk_comments") || "[]"
+    );
+  } catch {
+    return false;
+  }
+
+  const target = comments.find(
+    (comment) => Number(comment.id) === Number(commentId)
+  );
+
+  if (!target) {
+    return false;
+  }
+
+  if (Number(target.user_id) !== Number(currentUser.id)) {
+    return false;
+  }
+
+  comments = comments.filter(
+    (comment) => Number(comment.id) !== Number(commentId)
+  );
+
+  localStorage.setItem(
+    "rk_comments",
+    JSON.stringify(comments)
+  );
+
+  return true;
+}
