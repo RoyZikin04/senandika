@@ -53,10 +53,10 @@ export default function Welcome() {
                       <div className="relative z-10">
                         <div className="flex items-center gap-3 mb-6">
                           <div className="w-10 h-10 rounded-full bg-stone-100 dark:bg-[#151515] flex items-center justify-center text-stone-600 dark:text-stone-300 font-serif font-bold text-sm shadow-sm border border-stone-100 dark:border-stone-800">
-                            {poem.writer.name.charAt(0)}
+                            {(poem.writer?.name || 'P').charAt(0)}
                           </div>
                           <div className="flex flex-col">
-                            <span className="text-sm font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">{poem.writer.name}</span>
+                            <span className="text-sm font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">{poem.writer?.name || 'Penulis'}</span>
                             <span className="text-[10px] text-stone-500 font-bold uppercase tracking-widest">Baru saja</span>
                           </div>
                         </div>
@@ -115,9 +115,9 @@ export default function Welcome() {
                         <div className="flex items-center gap-3 mb-5">
                           <span className="flex items-center gap-2">
                             <div className="w-8 h-8 rounded-full bg-stone-100 dark:bg-[#151515] flex items-center justify-center text-stone-600 dark:text-stone-300 font-serif font-bold text-xs shadow-sm border border-stone-100 dark:border-stone-800">
-                              {poem.writer.name.charAt(0)}
+                              {(poem.writer?.name || 'P').charAt(0)}
                             </div>
-                            <span className="text-sm font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">{poem.writer.name}</span>
+                            <span className="text-sm font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">{poem.writer?.name || 'Penulis'}</span>
                           </span>
                           <span className="text-stone-300 dark:text-stone-700 hidden sm:inline">&bull;</span>
                           <span className="text-[10px] text-stone-500 font-bold uppercase tracking-widest">
@@ -179,7 +179,7 @@ export default function Welcome() {
                     <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#EAEAEA] group-hover:text-[#8B5E3C] dark:group-hover:text-[#C9A27C] transition-colors mb-2 line-clamp-1">
                       {poem.title}
                     </h3>
-                    <p className="text-xs text-stone-500 mb-3 font-serif italic">oleh {poem.writer.name}</p>
+                    <p className="text-xs text-stone-500 mb-3 font-serif italic">oleh {poem.writer?.name || 'Penulis'}</p>
                     <div className="flex items-center gap-3 text-[10px] text-stone-400 font-bold">
                       <span className="flex items-center gap-1">
                         <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />

@@ -15,9 +15,10 @@ export default function PoemList() {
   }, []);
 
   const filteredPoems = poems.filter(poem => {
+    const writerName = poem.writer?.name || '';
     const matchesCategory = !selectedCategory || poem.category_id === selectedCategory;
     const matchesSearch = poem.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          poem.writer.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                          writerName.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           poem.excerpt?.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
@@ -86,7 +87,7 @@ export default function PoemList() {
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-5">
                     <span className="text-[10px] font-bold uppercase tracking-widest bg-[#8B5E3C]/10 dark:bg-[#C9A27C]/10 text-[#8B5E3C] dark:text-[#C9A27C] px-3 py-1 rounded-full">
-                      {poem.category.name}
+                      {poem.category?.name || 'Kategori'}
                     </span>
                     <span className="text-[10px] text-stone-400 font-bold uppercase tracking-widest">
                       {new Date(poem.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
@@ -106,10 +107,10 @@ export default function PoemList() {
                 <div className="relative z-10 flex items-center justify-between pt-5 border-t border-stone-100 dark:border-stone-800/60 mt-auto">
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-full bg-stone-100 dark:bg-[#151515] flex items-center justify-center text-stone-600 dark:text-stone-300 font-serif font-bold text-xs shadow-sm border border-stone-100 dark:border-stone-800">
-                      {poem.writer.name.charAt(0)}
+                      {(poem.writer?.name || 'P').charAt(0)}
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-xs font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">{poem.writer.name}</span>
+                      <span className="text-xs font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">{poem.writer?.name || 'Penulis'}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 text-stone-500">

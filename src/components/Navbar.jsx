@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { getCurrentUser, setCurrentUser } from '../mockDb';
+import { getCurrentUser, setCurrentUser } from '../mockDb.js';
 import { Moon, Sun, Menu, X } from 'lucide-react';
 
 export default function Navbar() {

@@ -27,7 +27,7 @@ export default function PoemDetail() {
     setLikesCount(loadedPoem.likes_count);
     setCommentsCount(loadedComments.length);
     if (currentUser) {
-      setIsLiked(loadedPoem.likers.some(l => l.id === currentUser.id));
+      setIsLiked(loadedPoem.likers?.some(l => l.id === currentUser.id));
     }
   }, [slug, currentUser, navigate]);
 
@@ -63,10 +63,13 @@ export default function PoemDetail() {
     }
   };
 
+  const poemWriterName = poem?.writer?.name || 'Penulis';
+  const poemCategoryName = poem?.category?.name || 'Kategori';
+
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: `${poem.title} oleh ${poem.writer.name}`,
+        title: `${poem.title} oleh ${poemWriterName}`,
         text: `Baca cerita "${poem.title}" di RuangKata.`,
         url: window.location.href
       }).catch(console.error);
@@ -124,7 +127,7 @@ export default function PoemDetail() {
         }`}>
           <header className="text-center mb-16">
             <span className="inline-block px-4 py-1.5 rounded-full bg-stone-100 dark:bg-[#151515] text-xs font-bold text-[#8B5E3C] dark:text-[#C9A27C] uppercase tracking-wider mb-6">
-              {poem.category.name}
+              {poemCategoryName}
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#1A1A1A] dark:text-[#EAEAEA] tracking-tight mb-8 leading-tight transition-colors font-bold">
               {poem.title}
@@ -132,9 +135,9 @@ export default function PoemDetail() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-stone-500 dark:text-stone-400 border-b border-stone-100 dark:border-stone-800 pb-8 transition-colors">
               <span className="flex items-center gap-3 bg-stone-50 dark:bg-[#151515] pr-5 rounded-full">
                 <div className="w-10 h-10 rounded-full bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 flex items-center justify-center font-serif text-lg font-bold shadow-sm">
-                  {poem.writer.name.charAt(0)}
+                  {poemWriterName.charAt(0)}
                 </div>
-                <span className="font-bold text-sm sm:text-base">{poem.writer.name}</span>
+                <span className="font-bold text-sm sm:text-base">{poemWriterName}</span>
               </span>
               <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest">
                 <span className="flex items-center gap-1.5 bg-stone-50 dark:bg-[#151515] px-4 py-2 rounded-full">
@@ -241,13 +244,13 @@ export default function PoemDetail() {
                 <div key={comment.id} className="bg-white dark:bg-[#1A1A1A] p-6 rounded-[2rem] shadow-sm border border-stone-100 dark:border-stone-800 flex gap-4 transition-all hover:shadow-md">
                   <div className="flex-shrink-0">
                     <div className="w-10 h-10 rounded-full bg-stone-200 dark:bg-[#151515] border border-stone-100 dark:border-stone-800 text-stone-700 dark:text-stone-300 flex items-center justify-center font-bold text-sm">
-                      {comment.user.name.charAt(0)}
+                      {(comment.user?.name || comment.user_name || 'Pengguna').charAt(0)}
                     </div>
                   </div>
                   <div className="flex-grow">
                     <div className="flex items-center justify-between mb-1">
                       <div>
-                        <span className="font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">{comment.user.name}</span>
+                        <span className="font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">{comment.user?.name || comment.user_name || 'Pengguna'}</span>
                         <span className="text-[10px] text-stone-400 uppercase tracking-widest ml-2">
                           {new Date(comment.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
                         </span>
@@ -290,7 +293,7 @@ export default function PoemDetail() {
               </button>
             </div>
             <div className="max-h-[60vh] overflow-y-auto p-2">
-              {poem.likers && poem.likers.map((liker) => (
+              {poem.likers?.map((liker) => (
                 <div key={liker.id} className="flex items-center gap-3 p-4 hover:bg-stone-50 dark:hover:bg-[#151515] rounded-[1.5rem] transition-colors">
                   <div className="w-10 h-10 rounded-full bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 flex items-center justify-center font-bold text-sm border border-stone-100 dark:border-stone-800">
                     {liker.name.charAt(0)}

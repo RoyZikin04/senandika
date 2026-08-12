@@ -142,6 +142,77 @@ function savePoemsStorage(poems) {
   localStorage.setItem("rk_poems", JSON.stringify(poems));
 }
 
+function getLikesStorage() {
+  try {
+    return JSON.parse(localStorage.getItem("rk_likes") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function getCommentsStorage() {
+  try {
+    return JSON.parse(localStorage.getItem("rk_comments") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function hydrateComment(comment) {
+  const users = getUsers();
+  const author = users.find((u) => Number(u.id) === Number(comment.user_id));
+
+  return {
+    ...comment,
+    user: author || {
+      id: comment.user_id,
+      name: comment.user_name || "Pengguna"
+    }
+  };
+}
+
+function enrichPoem(poem) {
+  const users = getUsers();
+  const categories = getCategories();
+  const likes = getLikesStorage();
+
+  const writer =
+    users.find((u) => Number(u.id) === Number(poem.author_id)) ||
+    users.find((u) => Number(u.id) === Number(poem.user_id)) || {
+      id: poem.user_id || 0,
+      name: "Penulis",
+      username: "",
+      email: "",
+      avatar: "",
+      bio: "",
+      social_links: "",
+      role: "user"
+    };
+
+  const category =
+    categories.find((c) => Number(c.id) === Number(poem.category_id)) || {
+      id: poem.category_id || 0,
+      name: "Kategori",
+      slug: ""
+    };
+
+  const poemLikes = likes.filter(
+    (like) => Number(like.poem_id) === Number(poem.id)
+  );
+
+  const likers = poemLikes
+    .map((like) => users.find((u) => Number(u.id) === Number(like.user_id)))
+    .filter(Boolean);
+
+  return {
+    ...poem,
+    writer,
+    category,
+    likers,
+    likes_count: poemLikes.length
+  };
+}
+
 function createSlug(title) {
   return title
     .toLowerCase()
@@ -152,7 +223,7 @@ function createSlug(title) {
 }
 
 export function getPoems() {
-  return getPoemsStorage();
+  return getPoemsStorage().map(enrichPoem);
 }
 
 export function savePoem(data) {
@@ -215,11 +286,13 @@ export function getMyPoems() {
     return [];
   }
 
-  return getPoemsStorage().filter(
-    (poem) =>
-      Number(poem.user_id) === Number(currentUser.id) ||
-      Number(poem.author_id) === Number(currentUser.id)
-  );
+  return getPoemsStorage()
+    .filter(
+      (poem) =>
+        Number(poem.user_id) === Number(currentUser.id) ||
+        Number(poem.author_id) === Number(currentUser.id)
+    )
+    .map(enrichPoem);
 }
 
 export function deletePoem(id) {
@@ -261,15 +334,14 @@ export function deletePoem(id) {
 // ======================================================
 
 export function getPoemBySlug(slug) {
-  return getPoemsStorage().find(
-    (poem) => poem.slug === slug
-  ) || null;
+  const poem = getPoemsStorage().find((poem) => poem.slug === slug);
+  return poem ? enrichPoem(poem) : null;
 }
 
 export function getPublishedPoems() {
-  return getPoemsStorage().filter(
-    (poem) => poem.status === "published"
-  );
+  return getPoemsStorage()
+    .filter((poem) => poem.status === "published")
+    .map(enrichPoem);
 }
 
 export function toggleLike(poemId) {
@@ -314,14 +386,14 @@ export function toggleLike(poemId) {
 
 export function getComments(poemId) {
   try {
-    const comments = JSON.parse(
-      localStorage.getItem("rk_comments") || "[]"
-    );
+    const comments = getCommentsStorage();
 
-    return comments.filter(
-      (comment) =>
-        Number(comment.poem_id) === Number(poemId)
-    );
+    return comments
+      .filter(
+        (comment) =>
+          Number(comment.poem_id) === Number(poemId)
+      )
+      .map(hydrateComment);
   } catch {
     return [];
   }
@@ -350,7 +422,11 @@ export function addComment(poemId, content) {
     user_id: Number(currentUser.id),
     user_name: currentUser.name,
     content: content.trim(),
-    created_at: new Date().toISOString()
+    created_at: new Date().toISOString(),
+    user: {
+      id: currentUser.id,
+      name: currentUser.name
+    }
   };
 
   comments.push(comment);
