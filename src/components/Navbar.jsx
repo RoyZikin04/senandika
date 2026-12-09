@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { getCurrentUser, setCurrentUser } from '../mockDb.js';
+import { getCurrentUser, logoutUser } from '../services/api';
+import {
+  ROLE_LABELS,
+  ROLE_BADGE_CLASSES,
+  normalizeRole,
+  isAdmin,
+  isEditorOrAdmin,
+} from '../utils/permissions';
 import { Moon, Sun, Menu, X } from 'lucide-react';
 
 export default function Navbar() {
@@ -8,13 +15,15 @@ export default function Navbar() {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem('color-theme') === 'dark' || 
-      (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    return (
+      localStorage.getItem('color-theme') === 'dark' ||
+      (!('color-theme' in localStorage) &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches)
+    );
   });
   const [user, setUser] = useState(getCurrentUser());
 
   useEffect(() => {
-    // Add custom event listener for user login/logout changes
     const handleUserChange = () => {
       setUser(getCurrentUser());
     };
@@ -36,15 +45,15 @@ export default function Navbar() {
     }
   }, [darkMode]);
 
-  const handleLogout = () => {
-    setCurrentUser(null);
-    window.dispatchEvent(new Event('rk-user-changed'));
+  const handleLogout = async () => {
+    await logoutUser();
     navigate('/');
   };
 
   const menuItems = [
     { name: 'Beranda', path: '/' },
     { name: 'Cerita', path: '/poems' },
+    { name: 'Artikel Seni', path: '/art-articles' },
     { name: 'Penulis', path: '/writers' },
   ];
 
@@ -53,19 +62,33 @@ export default function Navbar() {
     return location.pathname.startsWith(path);
   };
 
+  const userRole = normalizeRole(user?.role);
+
   return (
     <nav className="bg-white dark:bg-[#151515] border-b border-stone-100 dark:border-stone-800 shadow-sm sticky top-0 z-50 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="font-serif text-xl font-bold tracking-wide text-[#1A1A1A] dark:text-[#EAEAEA] transition-opacity hover:opacity-80">
+          <div className="flex-shrink-0 flex items-center gap-3">
+            <Link
+              to="/"
+              className="font-serif text-xl font-bold tracking-wide text-[#1A1A1A] dark:text-[#EAEAEA] transition-opacity hover:opacity-80"
+            >
               RuangKata
             </Link>
+            {user && (
+              <span
+                className={`hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${
+                  ROLE_BADGE_CLASSES[userRole]
+                }`}
+              >
+                {ROLE_LABELS[userRole]}
+              </span>
+            )}
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex md:items-center md:space-x-8">
+          <div className="hidden md:flex md:items-center md:space-x-6">
             {menuItems.map((item) => (
               <Link
                 key={item.name}
@@ -79,7 +102,9 @@ export default function Navbar() {
                 {item.name}
                 <span
                   className={`absolute left-0 bottom-0 h-0.5 w-full bg-[#8B5E3C] dark:bg-[#C9A27C] transform transition-transform duration-300 ease-in-out ${
-                    isActive(item.path) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                    isActive(item.path)
+                      ? 'scale-x-100'
+                      : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 ></span>
               </Link>
@@ -90,7 +115,8 @@ export default function Navbar() {
                 <Link
                   to="/dashboard"
                   className={`group relative py-2 text-sm font-bold transition duration-300 ease-in-out ${
-                    location.pathname.startsWith('/dashboard') && !location.pathname.includes('/profile')
+                    location.pathname.startsWith('/dashboard') &&
+                    !location.pathname.includes('/profile')
                       ? 'text-[#8B5E3C] dark:text-[#C9A27C]'
                       : 'text-stone-600 dark:text-stone-400 hover:text-[#8B5E3C] dark:hover:text-[#C9A27C]'
                   }`}
@@ -98,10 +124,54 @@ export default function Navbar() {
                   Beranda Penulis
                   <span
                     className={`absolute left-0 bottom-0 h-0.5 w-full bg-[#8B5E3C] dark:bg-[#C9A27C] transform transition-transform duration-300 ease-in-out ${
-                      location.pathname.startsWith('/dashboard') && !location.pathname.includes('/profile') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      location.pathname.startsWith('/dashboard') &&
+                      !location.pathname.includes('/profile')
+                        ? 'scale-x-100'
+                        : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   ></span>
                 </Link>
+
+                {isEditorOrAdmin(user) && (
+                  <Link
+                    to="/editor"
+                    className={`group relative py-2 text-sm font-bold transition duration-300 ease-in-out ${
+                      isActive('/editor')
+                        ? 'text-[#8B5E3C] dark:text-[#C9A27C]'
+                        : 'text-stone-600 dark:text-stone-400 hover:text-[#8B5E3C] dark:hover:text-[#C9A27C]'
+                    }`}
+                  >
+                    Panel Editor
+                    <span
+                      className={`absolute left-0 bottom-0 h-0.5 w-full bg-[#8B5E3C] dark:bg-[#C9A27C] transform transition-transform duration-300 ease-in-out ${
+                        isActive('/editor')
+                          ? 'scale-x-100'
+                          : 'scale-x-0 group-hover:scale-x-100'
+                      }`}
+                    ></span>
+                  </Link>
+                )}
+
+                {isAdmin(user) && (
+                  <Link
+                    to="/admin"
+                    className={`group relative py-2 text-sm font-bold transition duration-300 ease-in-out ${
+                      isActive('/admin')
+                        ? 'text-[#8B5E3C] dark:text-[#C9A27C]'
+                        : 'text-stone-600 dark:text-stone-400 hover:text-[#8B5E3C] dark:hover:text-[#C9A27C]'
+                    }`}
+                  >
+                    Panel Admin
+                    <span
+                      className={`absolute left-0 bottom-0 h-0.5 w-full bg-[#8B5E3C] dark:bg-[#C9A27C] transform transition-transform duration-300 ease-in-out ${
+                        isActive('/admin')
+                          ? 'scale-x-100'
+                          : 'scale-x-0 group-hover:scale-x-100'
+                      }`}
+                    ></span>
+                  </Link>
+                )}
+
                 <Link
                   to="/dashboard/profile"
                   className={`group relative py-2 text-sm font-bold transition duration-300 ease-in-out ${
@@ -113,10 +183,13 @@ export default function Navbar() {
                   Profil
                   <span
                     className={`absolute left-0 bottom-0 h-0.5 w-full bg-[#8B5E3C] dark:bg-[#C9A27C] transform transition-transform duration-300 ease-in-out ${
-                      location.pathname.includes('/profile') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      location.pathname.includes('/profile')
+                        ? 'scale-x-100'
+                        : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   ></span>
                 </Link>
+
                 <button
                   onClick={handleLogout}
                   className="text-stone-600 dark:text-stone-400 hover:text-red-500 text-sm font-bold transition-colors cursor-pointer"
@@ -137,7 +210,7 @@ export default function Navbar() {
             <button
               onClick={() => setDarkMode(!darkMode)}
               type="button"
-              className="ml-4 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-[#202020] focus:outline-none rounded-full text-sm p-2 transition-colors cursor-pointer"
+              className="ml-2 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-[#202020] focus:outline-none rounded-full text-sm p-2 transition-colors cursor-pointer"
             >
               {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
@@ -161,6 +234,21 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="md:hidden">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white dark:bg-[#151515] border-t border-stone-100 dark:border-stone-800">
+            {user && (
+              <div className="px-3 py-2 flex items-center justify-between border-b border-stone-100 dark:border-stone-800 mb-2">
+                <span className="text-xs font-bold text-stone-700 dark:text-stone-200 truncate">
+                  {user.name}
+                </span>
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${
+                    ROLE_BADGE_CLASSES[userRole]
+                  }`}
+                >
+                  {ROLE_LABELS[userRole]}
+                </span>
+              </div>
+            )}
+
             {menuItems.map((item) => (
               <Link
                 key={item.name}
@@ -182,13 +270,43 @@ export default function Navbar() {
                   to="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
                   className={`block px-3 py-2 rounded-md text-base font-bold transition-colors ${
-                    location.pathname.startsWith('/dashboard') && !location.pathname.includes('/profile')
+                    location.pathname.startsWith('/dashboard') &&
+                    !location.pathname.includes('/profile')
                       ? 'text-[#8B5E3C] dark:text-[#C9A27C] bg-[#8B5E3C]/5 dark:bg-[#C9A27C]/5'
                       : 'text-stone-600 dark:text-stone-400 hover:text-[#8B5E3C] dark:hover:text-[#C9A27C] hover:bg-stone-50 dark:hover:bg-[#202020]'
                   }`}
                 >
                   Beranda Penulis
                 </Link>
+
+                {isEditorOrAdmin(user) && (
+                  <Link
+                    to="/editor"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block px-3 py-2 rounded-md text-base font-bold transition-colors ${
+                      isActive('/editor')
+                        ? 'text-[#8B5E3C] dark:text-[#C9A27C] bg-[#8B5E3C]/5 dark:bg-[#C9A27C]/5'
+                        : 'text-stone-600 dark:text-stone-400 hover:text-[#8B5E3C] dark:hover:text-[#C9A27C] hover:bg-stone-50 dark:hover:bg-[#202020]'
+                    }`}
+                  >
+                    Panel Editor
+                  </Link>
+                )}
+
+                {isAdmin(user) && (
+                  <Link
+                    to="/admin"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block px-3 py-2 rounded-md text-base font-bold transition-colors ${
+                      isActive('/admin')
+                        ? 'text-[#8B5E3C] dark:text-[#C9A27C] bg-[#8B5E3C]/5 dark:bg-[#C9A27C]/5'
+                        : 'text-stone-600 dark:text-stone-400 hover:text-[#8B5E3C] dark:hover:text-[#C9A27C] hover:bg-stone-50 dark:hover:bg-[#202020]'
+                    }`}
+                  >
+                    Panel Admin
+                  </Link>
+                )}
+
                 <Link
                   to="/dashboard/profile"
                   onClick={() => setMobileMenuOpen(false)}
@@ -200,6 +318,7 @@ export default function Navbar() {
                 >
                   Profil
                 </Link>
+
                 <button
                   onClick={() => {
                     handleLogout();

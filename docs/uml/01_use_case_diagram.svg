@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="940" viewBox="0 0 1420 940">
+  <defs>
+    <style>
+      .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 13px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .h2 { font: 700 15px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 13px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+      .txt-sm { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .stereo { font: italic 11px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .mono { font: 500 11.5px Consolas, "Courier New", monospace; fill: #1e293b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTriangle" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1420" height="940" fill="#ffffff"/>
+  <rect x="12" y="12" width="1396" height="916" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="710" y="46" text-anchor="middle" class="title">Use Case Diagram — Sistem Informasi Portal RuangKata (3 Aktor)</text>
+  <line x1="36" y1="62" x2="1384" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="280" y="84" width="860" height="824" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2"/><text x="710" y="112" text-anchor="middle" class="h2">Sistem Informasi Portal Cerita &amp; Artikel Seni RuangKata</text><line x1="300" y1="124" x2="1120" y2="124" stroke="#e2e8f0" stroke-width="1"/>
+  <g>
+    <circle cx="130" cy="406" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <line x1="130" y1="420" x2="130" y2="454" stroke="#0f172a" stroke-width="2"/>
+    <line x1="108" y1="432" x2="152" y2="432" stroke="#0f172a" stroke-width="2"/>
+    <line x1="130" y1="454" x2="112" y2="480" stroke="#0f172a" stroke-width="2"/>
+    <line x1="130" y1="454" x2="148" y2="480" stroke="#0f172a" stroke-width="2"/>
+    <text x="130" y="502" text-anchor="middle" class="h2">Pengguna</text>
+    <text x="130" y="518" text-anchor="middle" class="txt-sm">(role: pengguna)</text>
+  </g>
+  <g>
+    <circle cx="1285" cy="306" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <line x1="1285" y1="320" x2="1285" y2="354" stroke="#0f172a" stroke-width="2"/>
+    <line x1="1263" y1="332" x2="1307" y2="332" stroke="#0f172a" stroke-width="2"/>
+    <line x1="1285" y1="354" x2="1267" y2="380" stroke="#0f172a" stroke-width="2"/>
+    <line x1="1285" y1="354" x2="1303" y2="380" stroke="#0f172a" stroke-width="2"/>
+    <text x="1285" y="402" text-anchor="middle" class="h2">Editor</text>
+    <text x="1285" y="418" text-anchor="middle" class="txt-sm">(role: editor)</text>
+  </g>
+  <g>
+    <circle cx="1285" cy="666" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <line x1="1285" y1="680" x2="1285" y2="714" stroke="#0f172a" stroke-width="2"/>
+    <line x1="1263" y1="692" x2="1307" y2="692" stroke="#0f172a" stroke-width="2"/>
+    <line x1="1285" y1="714" x2="1267" y2="740" stroke="#0f172a" stroke-width="2"/>
+    <line x1="1285" y1="714" x2="1303" y2="740" stroke="#0f172a" stroke-width="2"/>
+    <text x="1285" y="762" text-anchor="middle" class="h2">Admin</text>
+    <text x="1285" y="778" text-anchor="middle" class="txt-sm">(role: admin)</text>
+  </g><line x1="165" y1="435" x2="400" y2="170" stroke="#475569" stroke-width="1.4"/><line x1="165" y1="435" x2="735" y2="170" stroke="#475569" stroke-width="1.4"/><line x1="165" y1="435" x2="380" y2="250" stroke="#475569" stroke-width="1.4"/><line x1="165" y1="435" x2="385" y2="330" stroke="#475569" stroke-width="1.4"/><line x1="165" y1="435" x2="370" y2="410" stroke="#475569" stroke-width="1.4"/><line x1="165" y1="435" x2="385" y2="492" stroke="#475569" stroke-width="1.4"/><line x1="165" y1="435" x2="375" y2="574" stroke="#475569" stroke-width="1.4"/><line x1="165" y1="435" x2="370" y2="660" stroke="#475569" stroke-width="1.4"/><line x1="1250" y1="335" x2="1025" y2="170" stroke="#0369a1" stroke-width="1.5"/><line x1="1250" y1="335" x2="1055" y2="340" stroke="#0369a1" stroke-width="1.5"/><line x1="1250" y1="335" x2="1050" y2="440" stroke="#0369a1" stroke-width="1.5"/><line x1="1250" y1="335" x2="1055" y2="540" stroke="#0369a1" stroke-width="1.5"/><line x1="1250" y1="695" x2="1025" y2="170" stroke="#7e22ce" stroke-width="1.5"/><line x1="1250" y1="695" x2="1055" y2="675" stroke="#7e22ce" stroke-width="1.5"/><line x1="1250" y1="695" x2="1065" y2="775" stroke="#7e22ce" stroke-width="1.5"/><line x1="1285" y1="646" x2="1285" y2="432" stroke="#1e293b" stroke-width="1.6" marker-end="url(#hollowTriangle)"/><text x="1300" y="545" class="stereo">&lt;&lt;generalize&gt;&gt;</text><line x1="655" y1="492" x2="755" y2="192" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#openArrow)"/><line x1="665" y1="574" x2="780" y2="196" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#openArrow)"/><line x1="670" y1="660" x2="805" y2="198" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#openArrow)"/><rect x="698" y="370" width="96" height="20" rx="4" fill="#ffffff"/><text x="746" y="384" text-anchor="middle" class="stereo">&lt;&lt;include&gt;&gt;</text>
+  <g>
+    <ellipse cx="520" cy="170" rx="120" ry="27" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="520" y="174" text-anchor="middle" class="txt">Registrasi Akun</text>
+  </g>
+  <g>
+    <ellipse cx="880" cy="170" rx="145" ry="29" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="880" y="166" text-anchor="middle" class="txt">Login (Email /</text><text x="880" y="182" text-anchor="middle" class="txt">Google OAuth)</text>
+  </g>
+  <g>
+    <ellipse cx="520" cy="250" rx="140" ry="29" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="520" y="246" text-anchor="middle" class="txt">Lihat Beranda &amp;</text><text x="520" y="262" text-anchor="middle" class="txt">Katalog Cerita/Artikel Seni</text>
+  </g>
+  <g>
+    <ellipse cx="520" cy="330" rx="135" ry="27" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="520" y="334" text-anchor="middle" class="txt">Cari &amp; Filter Kategori</text>
+  </g>
+  <g>
+    <ellipse cx="520" cy="410" rx="150" ry="29" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="520" y="406" text-anchor="middle" class="txt">Baca Detail, Like,</text><text x="520" y="422" text-anchor="middle" class="txt">Komentar &amp; Follow Penulis</text>
+  </g>
+  <g>
+    <ellipse cx="520" cy="492" rx="135" ry="27" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="520" y="496" text-anchor="middle" class="txt">Kelola Profil &amp; Avatar</text>
+  </g>
+  <g>
+    <ellipse cx="520" cy="574" rx="145" ry="29" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="520" y="570" text-anchor="middle" class="txt">Kelola Cerita Sendiri</text><text x="520" y="586" text-anchor="middle" class="txt">(Tambah, Ubah, Hapus)</text>
+  </g>
+  <g>
+    <ellipse cx="520" cy="660" rx="150" ry="31" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="520" y="656" text-anchor="middle" class="txt">Ajukan Artikel Seni</text><text x="520" y="672" text-anchor="middle" class="txt">(Status: pending_review)</text>
+  </g>
+  <g>
+    <ellipse cx="900" cy="340" rx="155" ry="32" fill="#f0f9ff" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="900" y="336" text-anchor="middle" class="txt">Kurasi Artikel Seni</text><text x="900" y="352" text-anchor="middle" class="txt">(Setujui / Minta Revisi)</text>
+  </g>
+  <g>
+    <ellipse cx="900" cy="440" rx="150" ry="30" fill="#f0f9ff" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="900" y="436" text-anchor="middle" class="txt">Moderasi Cerita &amp;</text><text x="900" y="452" text-anchor="middle" class="txt">Hapus Komentar</text>
+  </g>
+  <g>
+    <ellipse cx="900" cy="540" rx="155" ry="30" fill="#f0f9ff" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="900" y="536" text-anchor="middle" class="txt">Terbitkan Artikel Seni</text><text x="900" y="552" text-anchor="middle" class="txt">Secara Langsung</text>
+  </g>
+  <g>
+    <ellipse cx="900" cy="675" rx="155" ry="31" fill="#faf5ff" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="900" y="671" text-anchor="middle" class="txt">Kelola Pengguna &amp;</text><text x="900" y="687" text-anchor="middle" class="txt">Ubah Role Aktor</text>
+  </g>
+  <g>
+    <ellipse cx="900" cy="775" rx="165" ry="32" fill="#faf5ff" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="900" y="771" text-anchor="middle" class="txt">Kelola Kategori Cerita &amp;</text><text x="900" y="787" text-anchor="middle" class="txt">Kategori Artikel Seni</text>
+  </g>
+</svg>

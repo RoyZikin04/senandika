@@ -2,9 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-
 use Illuminate\Support\Str;
 use App\Models\Poem;
 use App\Models\Category;
@@ -15,55 +13,60 @@ class PoemSeeder extends Seeder
 {
     public function run(): void
     {
-        $writer = User::where('role', 'writer')->first();
-        $admin = User::where('role', 'admin')->first();
+        $pengguna = User::where('role', 'pengguna')->first() ?? User::first();
+        $editor = User::where('role', 'editor')->first() ?? User::first();
         $categories = Category::all();
         $tags = Tag::all();
 
         $poems = [
             [
-                'title' => 'The Silent Echo',
-                'excerpt' => 'A poem about the unspoken feelings that linger in the air.',
-                'content' => "In the quiet of the night, when shadows play,\nI find myself lost in what I couldn't say.\nWords unuttered, like ghosts in the dark,\nLeave their invisible, yet indelible mark.\n\nThe silent echo of a forgotten dream,\nPulls me closer to an endless stream\nOf memories fading, colors turning gray,\nIn the quiet of the night, when shadows play.",
-                'user_id' => $writer->id,
+                'title' => 'Senja di Stasiun Kejaksan',
+                'excerpt' => 'Catatan singkat tentang perpisahan dan suara kereta sore di kota pelabuhan.',
+                'content' => '<p>Di peron tua itu, lampu-lampu mulai menyala satu per satu menyambut angin laut yang asin. Orang-orang bergegas membawa koper dan janji yang belum tentu ditepati.</p><p>Kita hanya berdiri diam, menghitung detik sebelum peluit panjang memisahkan dua kota yang sama-sama kita cintai.</p>',
+                'user_id' => $pengguna->id,
+                'category_slug' => 'refleksi',
+                'views' => 42,
             ],
             [
-                'title' => 'Dancing with the Stars',
-                'excerpt' => 'A reflection on looking up at the night sky.',
-                'content' => "A million lights pierce the velvet black,\nGuiding the wanderer, showing the track.\nEach star a story, ancient and true,\nShining brightly, just for you.\n\nI reach out my hand, though they are far,\nDreaming of dancing with the brightest star.\nIn this vast universe, where do I belong?\nMaybe right here, writing this song.",
-                'user_id' => $writer->id,
+                'title' => 'Filosofi Daun Kering',
+                'excerpt' => 'Belajar tentang keikhlasan dan hadir dari selembar daun yang gugur tanpa suara.',
+                'content' => '<p>Tidak ada ranting yang marah ketika daunnya berubah kecokelatan. Musim selalu punya cara paling jujur untuk mengajarkan bahwa melepaskan adalah bagian dari tumbuh.</p>',
+                'user_id' => $editor->id,
+                'category_slug' => 'filosofi',
+                'views' => 67,
             ],
             [
-                'title' => 'Autumn Leaves',
-                'excerpt' => 'Watching the seasons change and accepting letting go.',
-                'content' => "Golden and red, they flutter and fall,\nAnswering the autumn wind's gentle call.\nTrees standing bare, shedding their past,\nKnowing that winter is approaching fast.\n\nThere is beauty in learning to let things go,\nWatching the leaves drift down below.\nA promise of spring, hidden in the cold,\nA timeless story, gracefully told.",
-                'user_id' => $admin->id,
+                'title' => 'Pagi Setelah Hujan Pertama',
+                'excerpt' => 'Harapan sederhana yang tumbuh dari aroma tanah basah dan secangkir kopi hangat.',
+                'content' => '<p>Setelah kemarau panjang menunda banyak rencana, hujan semalam membersihkan debu di atap rumah. Pagi ini langit kembali jernih, seolah memberi kesempatan kedua untuk memulai.</p>',
+                'user_id' => $pengguna->id,
+                'category_slug' => 'harapan',
+                'views' => 29,
             ],
-            [
-                'title' => 'City Lights',
-                'excerpt' => 'The feeling of solitude amidst the bustling city.',
-                'content' => "Neon signs blinking, the city is awake,\nA symphony of noise that it likes to make.\nMillions of souls, crossing the street,\nStrangers with stories we will never meet.\n\nAmidst the crowd, I stand alone,\nA quiet observer on a cobblestone.\nThe world moves fast, blurring the lines,\nI find my peace where the streetlamp shines.",
-                'user_id' => $writer->id,
-            ]
         ];
 
-        foreach ($poems as $poemData) {
-            $poem = Poem::create([
-                'title' => $poemData['title'],
-                'slug' => Str::slug($poemData['title']),
-                'excerpt' => $poemData['excerpt'],
-                'content' => $poemData['content'],
-                'user_id' => $poemData['user_id'],
-                'category_id' => $categories->random()->id,
-                'status' => 'published',
-                'published_at' => now()->subDays(rand(1, 30)),
-                'views' => rand(10, 500)
-            ]);
+        foreach ($poems as $idx => $poemData) {
+            $category = $categories->firstWhere('slug', $poemData['category_slug']) ?? $categories->first();
 
-            // Attach 2 to 4 random tags
-            $poem->tags()->attach(
-                $tags->random(rand(2, 4))->pluck('id')->toArray()
+            $poem = Poem::updateOrCreate(
+                ['slug' => Str::slug($poemData['title'])],
+                [
+                    'title' => $poemData['title'],
+                    'excerpt' => $poemData['excerpt'],
+                    'content' => $poemData['content'],
+                    'user_id' => $poemData['user_id'],
+                    'category_id' => $category?->id,
+                    'status' => 'published',
+                    'published_at' => now()->subDays(5 - $idx),
+                    'views' => $poemData['views'],
+                ]
             );
+
+            if ($tags->count() > 0 && $poem->tags()->count() === 0) {
+                $poem->tags()->attach(
+                    $tags->random(min(2, $tags->count()))->pluck('id')->toArray()
+                );
+            }
         }
     }
 }

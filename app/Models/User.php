@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -26,7 +25,6 @@ class User extends Authenticatable
         'avatar',
         'bio',
         'social_links',
-        'role',
     ];
 
     /**
@@ -65,14 +63,39 @@ class User extends Authenticatable
         return $this->hasMany(Comment::class);
     }
 
-    public function isAdmin()
+    public function artArticles()
+    {
+        return $this->hasMany(ArtArticle::class);
+    }
+
+    public function artLikes()
+    {
+        return $this->hasMany(ArtLike::class);
+    }
+
+    public function artComments()
+    {
+        return $this->hasMany(ArtComment::class);
+    }
+
+    public function isAdmin(): bool
     {
         return $this->role === 'admin';
     }
 
-    public function isWriter()
+    public function isEditor(): bool
     {
-        return in_array($this->role, ['admin', 'writer']);
+        return $this->role === 'editor';
+    }
+
+    public function isEditorOrAdmin(): bool
+    {
+        return in_array($this->role, ['admin', 'editor'], true);
+    }
+
+    public function isWriter(): bool
+    {
+        return in_array($this->role, ['admin', 'editor', 'pengguna', 'writer'], true);
     }
 
     public function following()
@@ -85,7 +108,7 @@ class User extends Authenticatable
         return $this->belongsToMany(User::class, 'follows', 'following_id', 'follower_id');
     }
 
-    public function isFollowing(User $user)
+    public function isFollowing(User $user): bool
     {
         return $this->following()->where('following_id', $user->id)->exists();
     }

@@ -2,9 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
@@ -12,27 +10,43 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name' => 'Admin Senandika',
-            'email' => 'admin@senandika.test',
-            'password' => Hash::make('password'),
-            'role' => 'admin',
-            'bio' => 'Administrator of the Senandika platform.',
-        ]);
+        $admin = User::updateOrCreate(
+            ['email' => 'admin@ruangkata.id'],
+            [
+                'name' => 'Admin RuangKata',
+                'username' => 'admin',
+                'password' => Hash::make('password'),
+                'bio' => 'Pengelola platform RuangKata RRI Cirebon.',
+                'email_verified_at' => now(),
+            ]
+        );
+        $admin->role = 'admin';
+        $admin->save();
 
-        User::create([
-            'name' => 'John Doe',
-            'email' => 'writer@senandika.test',
-            'password' => Hash::make('password'),
-            'role' => 'writer',
-            'bio' => 'A passionate poet exploring the depths of human emotions.',
-        ]);
+        $editor = User::updateOrCreate(
+            ['email' => 'editor@ruangkata.id'],
+            [
+                'name' => 'Nadia Kurator',
+                'username' => 'nadia_editor',
+                'password' => Hash::make('password'),
+                'bio' => 'Editor dan kurator rubrik Artikel Seni RuangKata.',
+                'email_verified_at' => now(),
+            ]
+        );
+        $editor->role = 'editor';
+        $editor->save();
 
-        User::create([
-            'name' => 'Jane Smith',
-            'email' => 'reader@senandika.test',
-            'password' => Hash::make('password'),
-            'role' => 'reader',
-        ]);
+        $pengguna = User::updateOrCreate(
+            ['email' => 'pengguna@ruangkata.id'],
+            [
+                'name' => 'Raka Penulis',
+                'username' => 'raka',
+                'password' => Hash::make('password'),
+                'bio' => 'Penulis cerpen dan penikmat seni rupa.',
+                'email_verified_at' => now(),
+            ]
+        );
+        $pengguna->role = 'pengguna';
+        $pengguna->save();
     }
 }

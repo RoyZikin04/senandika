@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { getPoems, getCategories } from '../mockDb';
+import { fetchPublishedPoems, fetchCategories } from '../services/api';
 import { Heart, Eye, Search } from 'lucide-react';
 
 export default function PoemList() {
@@ -8,29 +8,41 @@ export default function PoemList() {
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setPoems(getPoems());
-    setCategories(getCategories());
+    Promise.all([fetchPublishedPoems(), fetchCategories()])
+      .then(([poemsData, catsData]) => {
+        setPoems(Array.isArray(poemsData) ? poemsData : []);
+        setCategories(Array.isArray(catsData) ? catsData : []);
+      })
+      .catch((err) => console.error('Gagal memuat cerita:', err))
+      .finally(() => setLoading(false));
   }, []);
 
-  const filteredPoems = poems.filter(poem => {
+  const filteredPoems = poems.filter((poem) => {
     const writerName = poem.writer?.name || '';
-    const matchesCategory = !selectedCategory || poem.category_id === selectedCategory;
-    const matchesSearch = poem.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          writerName.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          poem.excerpt?.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCategory = !selectedCategory || Number(poem.category_id) === Number(selectedCategory);
+    const q = searchQuery.toLowerCase();
+    const matchesSearch =
+      poem.title.toLowerCase().includes(q) ||
+      writerName.toLowerCase().includes(q) ||
+      (poem.excerpt || '').toLowerCase().includes(q);
     return matchesCategory && matchesSearch;
   });
 
   return (
     <div className="min-h-screen bg-[#F8F6F2] dark:bg-[#0F0F0F] py-16 md:py-24 transition-colors duration-300">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center mb-16">
-          <span className="text-xs font-bold text-[#8B5E3C] dark:text-[#C9A27C] uppercase tracking-[0.3em] mb-4 block bg-[#8B5E3C]/10 dark:bg-[#C9A27C]/10 inline-block px-4 py-1.5 rounded-full">Katalog Karya</span>
-          <h1 className="text-4xl md:text-5xl font-serif text-[#1A1A1A] dark:text-[#EAEAEA] tracking-tight mb-6 transition-colors font-bold">RuangKata Semesta</h1>
+          <span className="text-xs font-bold text-[#8B5E3C] dark:text-[#C9A27C] uppercase tracking-[0.3em] mb-4 inline-block bg-[#8B5E3C]/10 dark:bg-[#C9A27C]/10 px-4 py-1.5 rounded-full">
+            Katalog Karya
+          </span>
+          <h1 className="text-4xl md:text-5xl font-serif text-[#1A1A1A] dark:text-[#EAEAEA] tracking-tight mb-6 transition-colors font-bold">
+            RuangKata Semesta
+          </h1>
           <p className="text-stone-500 dark:text-stone-400 max-w-xl mx-auto font-serif italic text-lg leading-relaxed">
             Menelusuri dunia kisah pendek, menemukan emosi dan suasana dalam setiap cerita.
           </p>
@@ -38,7 +50,6 @@ export default function PoemList() {
 
         {/* Filters and Search */}
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[2rem] border border-stone-100 dark:border-stone-800 p-6 shadow-sm mb-12 flex flex-col md:flex-row gap-6 justify-between items-center">
-          {/* Categories */}
           <div className="flex flex-wrap gap-2 w-full md:w-auto">
             <button
               onClick={() => setSelectedCategory(null)}
@@ -55,7 +66,7 @@ export default function PoemList() {
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  selectedCategory === cat.id
+                  Number(selectedCategory) === Number(cat.id)
                     ? 'bg-[#8B5E3C] text-white dark:bg-[#C9A27C] dark:text-[#1A1A1A]'
                     : 'bg-stone-50 text-stone-600 hover:bg-stone-100 dark:bg-[#151515] dark:text-stone-400 dark:hover:bg-[#202020]'
                 }`}
@@ -65,7 +76,6 @@ export default function PoemList() {
             ))}
           </div>
 
-          {/* Search bar */}
           <div className="relative w-full md:w-80">
             <input
               type="text"
@@ -82,15 +92,20 @@ export default function PoemList() {
         {filteredPoems.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {filteredPoems.map((poem) => (
-              <article key={poem.id} className="bg-white dark:bg-[#1A1A1A] rounded-[2rem] shadow-sm border border-stone-100 dark:border-stone-800 p-6 hover:shadow-xl transition-all duration-300 relative overflow-hidden group flex flex-col justify-between">
-                <div className="absolute inset-0 bg-gradient-to-br from-stone-50 to-transparent dark:from-stone-800/10 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0"></div>
+              <article
+                key={poem.id}
+                className="bg-white dark:bg-[#1A1A1A] rounded-[2rem] shadow-sm border border-stone-100 dark:border-stone-800 p-6 hover:shadow-xl transition-all duration-300 relative overflow-hidden group flex flex-col justify-between"
+              >
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-5">
                     <span className="text-[10px] font-bold uppercase tracking-widest bg-[#8B5E3C]/10 dark:bg-[#C9A27C]/10 text-[#8B5E3C] dark:text-[#C9A27C] px-3 py-1 rounded-full">
                       {poem.category?.name || 'Kategori'}
                     </span>
                     <span className="text-[10px] text-stone-400 font-bold uppercase tracking-widest">
-                      {new Date(poem.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
+                      {new Date(poem.published_at || poem.created_at).toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'short',
+                      })}
                     </span>
                   </div>
 
@@ -99,7 +114,7 @@ export default function PoemList() {
                       {poem.title}
                     </h3>
                     <p className="font-serif italic text-base leading-relaxed text-stone-600 dark:text-stone-400 mb-6 line-clamp-3">
-                      "{poem.excerpt || "Mari dengarkan suara jiwa..."}"
+                      &ldquo;{poem.excerpt || 'Mari dengarkan suara jiwa...'}&rdquo;
                     </p>
                   </Link>
                 </div>
@@ -110,7 +125,9 @@ export default function PoemList() {
                       {(poem.writer?.name || 'P').charAt(0)}
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-xs font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">{poem.writer?.name || 'Penulis'}</span>
+                      <span className="text-xs font-bold text-[#1A1A1A] dark:text-[#EAEAEA]">
+                        {poem.writer?.name || 'Penulis'}
+                      </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 text-stone-500">
@@ -120,7 +137,7 @@ export default function PoemList() {
                     </span>
                     <span className="flex items-center gap-1.5 font-medium bg-stone-50 dark:bg-[#151515] px-2 py-1 rounded-full text-[10px]">
                       <Eye className="w-3.5 h-3.5" />
-                      {poem.views || 36}
+                      {poem.views || 0}
                     </span>
                   </div>
                 </div>
@@ -129,7 +146,9 @@ export default function PoemList() {
           </div>
         ) : (
           <div className="py-20 text-center bg-white dark:bg-[#1A1A1A] rounded-[3rem] border border-stone-100 dark:border-stone-800 shadow-sm">
-            <p className="text-xl font-serif text-stone-500 dark:text-stone-400 italic">Tidak ada cerita yang sesuai dengan pencarian Anda.</p>
+            <p className="text-xl font-serif text-stone-500 dark:text-stone-400 italic">
+              {loading ? 'Memuat cerita...' : 'Tidak ada cerita yang sesuai dengan pencarian Anda.'}
+            </p>
           </div>
         )}
 

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="980" viewBox="0 0 1580 980">
+  <defs>
+    <style>
+      .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 13px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .h2 { font: 700 15px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 13px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+      .txt-sm { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .stereo { font: italic 11px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .mono { font: 500 11.5px Consolas, "Courier New", monospace; fill: #1e293b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTriangle" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1580" height="980" fill="#ffffff"/>
+  <rect x="12" y="12" width="1556" height="956" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="790" y="46" text-anchor="middle" class="title">Class Diagram — Sistem Informasi Portal RuangKata</text>
+  <line x1="36" y1="62" x2="1544" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+  
+      <path d="M 180 230 L 180 340" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="186" y="224" class="txt-sm">1</text>
+      <text x="156" y="334" class="txt-sm">0..*</text>
+    
+      <path d="M 620 220 L 560 220 L 560 360 L 350 360" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="626" y="214" class="txt-sm">1</text>
+      <text x="326" y="354" class="txt-sm">0..*</text>
+    
+      <path d="M 350 460 L 420 460" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="356" y="454" class="txt-sm">*</text>
+      <text x="396" y="454" class="txt-sm">*</text>
+    
+      <path d="M 170 586 L 170 680" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="176" y="580" class="txt-sm">1</text>
+      <text x="146" y="674" class="txt-sm">0..*</text>
+    
+      <path d="M 310 586 L 310 645 L 435 645 L 435 680" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="316" y="580" class="txt-sm">1</text>
+      <text x="411" y="674" class="txt-sm">0..*</text>
+    
+      <path d="M 1370 230 L 1370 320" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="1376" y="224" class="txt-sm">1</text>
+      <text x="1346" y="314" class="txt-sm">0..*</text>
+    
+      <path d="M 960 220 L 1050 220 L 1050 410 L 1180 410" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="966" y="214" class="txt-sm">1</text>
+      <text x="1156" y="404" class="txt-sm">0..*</text>
+    
+      <path d="M 960 290 L 1020 290 L 1020 470 L 1180 470" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="966" y="284" class="txt-sm">0..1 (editor)</text>
+      <text x="1156" y="464" class="txt-sm">0..*</text>
+    
+      <path d="M 1270 602 L 1270 710 L 1140 710 L 1140 740" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="1276" y="596" class="txt-sm">1</text>
+      <text x="1116" y="734" class="txt-sm">0..*</text>
+    
+      <path d="M 1420 602 L 1420 710 L 1405 710 L 1405 740" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="1426" y="596" class="txt-sm">1</text>
+      <text x="1381" y="734" class="txt-sm">0..*</text>
+    
+      <path d="M 720 396 L 720 760 L 545 760" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="726" y="390" class="txt-sm">1</text>
+      <text x="521" y="754" class="txt-sm">0..*</text>
+    
+      <path d="M 860 396 L 860 810 L 1030 810" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="866" y="390" class="txt-sm">1</text>
+      <text x="1006" y="804" class="txt-sm">0..*</text>
+    <g><rect x="620" y="96" width="340" height="300" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><rect x="620" y="96" width="340" height="28" rx="6" fill="#ede9fe" stroke="#1e293b" stroke-width="1.6"/><rect x="621" y="119" width="338" height="5" fill="#ede9fe"/><text x="790" y="115" text-anchor="middle" class="h3">User</text><text x="630" y="142" class="mono">- id: int</text><text x="630" y="160" class="mono">- name: string</text><text x="630" y="178" class="mono">- username: string</text><text x="630" y="196" class="mono">- email: string</text><text x="630" y="214" class="mono">- password: string</text><text x="630" y="232" class="mono">- google_id: string</text><text x="630" y="250" class="mono">- avatar: string</text><text x="630" y="268" class="mono">- bio: text</text><text x="630" y="286" class="mono">- role: enum(admin, editor, pengguna)</text><line x1="620" y1="296" x2="960" y2="296" stroke="#1e293b" stroke-width="1.2"/><text x="630" y="314" class="mono">+ register() / login() / googleOAuth()</text><text x="630" y="332" class="mono">+ updateProfile()</text><text x="630" y="350" class="mono">+ isAdmin(): bool</text><text x="630" y="368" class="mono">+ isEditorOrAdmin(): bool</text><text x="630" y="386" class="mono">+ toggleFollow(User)</text></g><g><rect x="60" y="110" width="240" height="120" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><rect x="60" y="110" width="240" height="28" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/><rect x="61" y="133" width="238" height="5" fill="#f8fafc"/><text x="180" y="129" text-anchor="middle" class="h3">Category</text><text x="70" y="156" class="mono">- id: int</text><text x="70" y="174" class="mono">- name: string</text><text x="70" y="192" class="mono">- slug: string</text><line x1="60" y1="202" x2="300" y2="202" stroke="#1e293b" stroke-width="1.2"/><text x="70" y="220" class="mono">+ store() / update() / destroy()</text></g><g><rect x="60" y="340" width="290" height="246" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><rect x="60" y="340" width="290" height="28" rx="6" fill="#fef3c7" stroke="#1e293b" stroke-width="1.6"/><rect x="61" y="363" width="288" height="5" fill="#fef3c7"/><text x="205" y="359" text-anchor="middle" class="h3">Poem (Cerita)</text><text x="70" y="386" class="mono">- id: int</text><text x="70" y="404" class="mono">- user_id: int</text><text x="70" y="422" class="mono">- category_id: int</text><text x="70" y="440" class="mono">- title: string</text><text x="70" y="458" class="mono">- slug: string</text><text x="70" y="476" class="mono">- content: text</text><text x="70" y="494" class="mono">- cover_image: string</text><text x="70" y="512" class="mono">- status: enum(draft, published)</text><text x="70" y="530" class="mono">- views: int</text><line x1="60" y1="540" x2="350" y2="540" stroke="#1e293b" stroke-width="1.2"/><text x="70" y="558" class="mono">+ store() / update() / destroy()</text><text x="70" y="576" class="mono">+ updateStatus(status)</text></g><g><rect x="60" y="680" width="240" height="156" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><rect x="60" y="680" width="240" height="28" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/><rect x="61" y="703" width="238" height="5" fill="#f8fafc"/><text x="180" y="699" text-anchor="middle" class="h3">Comment</text><text x="70" y="726" class="mono">- id: int</text><text x="70" y="744" class="mono">- user_id: int</text><text x="70" y="762" class="mono">- poem_id: int</text><text x="70" y="780" class="mono">- body: text</text><line x1="60" y1="790" x2="300" y2="790" stroke="#1e293b" stroke-width="1.2"/><text x="70" y="808" class="mono">+ storeComment()</text><text x="70" y="826" class="mono">+ destroyComment()</text></g><g><rect x="335" y="680" width="210" height="120" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><rect x="335" y="680" width="210" height="28" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/><rect x="336" y="703" width="208" height="5" fill="#f8fafc"/><text x="440" y="699" text-anchor="middle" class="h3">Like</text><text x="345" y="726" class="mono">- id: int</text><text x="345" y="744" class="mono">- user_id: int</text><text x="345" y="762" class="mono">- poem_id: int</text><line x1="335" y1="772" x2="545" y2="772" stroke="#1e293b" stroke-width="1.2"/><text x="345" y="790" class="mono">+ toggleLike()</text></g><g><rect x="420" y="390" width="175" height="120" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><rect x="420" y="390" width="175" height="28" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/><rect x="421" y="413" width="173" height="5" fill="#f8fafc"/><text x="507.5" y="409" text-anchor="middle" class="h3">Tag</text><text x="430" y="436" class="mono">- id: int</text><text x="430" y="454" class="mono">- name: string</text><text x="430" y="472" class="mono">- slug: string</text><line x1="420" y1="482" x2="595" y2="482" stroke="#1e293b" stroke-width="1.2"/><text x="430" y="500" class="mono">+ poems()</text></g><g><rect x="1250" y="110" width="270" height="120" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><rect x="1250" y="110" width="270" height="28" rx="6" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.6"/><rect x="1251" y="133" width="268" height="5" fill="#e0f2fe"/><text x="1385" y="129" text-anchor="middle" class="h3">ArtCategory</text><text x="1260" y="156" class="mono">- id: int</text><text x="1260" y="174" class="mono">- name: string</text><text x="1260" y="192" class="mono">- slug: string</text><line x1="1250" y1="202" x2="1520" y2="202" stroke="#1e293b" stroke-width="1.2"/><text x="1260" y="220" class="mono">+ store() / update() / destroy()</text></g><g><rect x="1180" y="320" width="340" height="282" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><rect x="1180" y="320" width="340" height="28" rx="6" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.6"/><rect x="1181" y="343" width="338" height="5" fill="#e0f2fe"/><text x="1350" y="339" text-anchor="middle" class="h3">ArtArticle (Artikel Seni)</text><text x="1190" y="366" class="mono">- id: int</text><text x="1190" y="384" class="mono">- user_id: int</text><text x="1190" y="402" class="mono">- category_id: int</text><text x="1190" y="420" class="mono">- reviewed_by: int</text><text x="1190" y="438" class="mono">- title: string</text><text x="1190" y="456" class="mono">- slug: string</text><text x="1190" y="474" class="mono">- art_medium: string</text><text x="1190" y="492" class="mono">- cover_image: string</text><text x="1190" y="510" class="mono">- content: longtext</text><text x="1190" y="528" class="mono">- status: draft|pending_review|published|rejected</text><text x="1190" y="546" class="mono">- review_note: text</text><line x1="1180" y1="556" x2="1520" y2="556" stroke="#1e293b" stroke-width="1.2"/><text x="1190" y="574" class="mono">+ store() / update() / destroy()</text><text x="1190" y="592" class="mono">+ review(status, review_note)</text></g><g><rect x="1030" y="740" width="225" height="120" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><rect x="1030" y="740" width="225" height="28" rx="6" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.6"/><rect x="1031" y="763" width="223" height="5" fill="#e0f2fe"/><text x="1142.5" y="759" text-anchor="middle" class="h3">ArtLike</text><text x="1040" y="786" class="mono">- id: int</text><text x="1040" y="804" class="mono">- user_id: int</text><text x="1040" y="822" class="mono">- art_article_id: int</text><line x1="1030" y1="832" x2="1255" y2="832" stroke="#1e293b" stroke-width="1.2"/><text x="1040" y="850" class="mono">+ toggleLike()</text></g><g><rect x="1285" y="740" width="235" height="156" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><rect x="1285" y="740" width="235" height="28" rx="6" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.6"/><rect x="1286" y="763" width="233" height="5" fill="#e0f2fe"/><text x="1402.5" y="759" text-anchor="middle" class="h3">ArtComment</text><text x="1295" y="786" class="mono">- id: int</text><text x="1295" y="804" class="mono">- user_id: int</text><text x="1295" y="822" class="mono">- art_article_id: int</text><text x="1295" y="840" class="mono">- body: text</text><line x1="1285" y1="850" x2="1520" y2="850" stroke="#1e293b" stroke-width="1.2"/><text x="1295" y="868" class="mono">+ storeComment()</text><text x="1295" y="886" class="mono">+ destroyComment()</text></g>
+</svg>
