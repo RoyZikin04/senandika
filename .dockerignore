@@ -1,0 +1,18 @@
+.git
+.github
+node_modules
+dist
+docs
+.env
+.env.*
+!.env.example
+storage/logs/*.log
+public/storage
+public/hot
+tests
+.phpunit.cache
+.phpunit.result.cache
+.vscode
+.idea
+.fleet
+SEMPRO BAGAS FINAL REVISI-1.pdf

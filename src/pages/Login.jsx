@@ -6,6 +6,7 @@ import {
   setAuthToken,
   fetchCurrentUser,
   clearAuthSession,
+  getGoogleOAuthUrl,
 } from '../services/api';
 import { ROLES } from '../utils/permissions';
 import { CornerUpLeft, CheckCircle } from 'lucide-react';
@@ -145,7 +146,7 @@ export default function Login() {
   const handleGoogleLogin = () => {
     setError('');
     setOauthLoading(true);
-    window.location.href = '/api/auth/google/redirect';
+    window.location.href = getGoogleOAuthUrl();
   };
 
   return (

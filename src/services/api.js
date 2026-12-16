@@ -3,6 +3,36 @@ import { normalizeRole } from '../utils/permissions';
 const TOKEN_KEY = 'rk_auth_token';
 const USER_KEY = 'rk_current_user';
 
+export const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+export function resolveAssetUrl(url) {
+  if (!url || typeof url !== 'string') return url || '';
+  if (url.startsWith('/storage/') && API_ORIGIN) {
+    return `${API_ORIGIN}${url}`;
+  }
+  return url;
+}
+
+export function getGoogleOAuthUrl() {
+  return `${API_ORIGIN}/api/auth/google/redirect`;
+}
+
+function normalizeMediaUrls(value) {
+  if (!API_ORIGIN || !value || typeof value !== 'object') return value;
+  if (Array.isArray(value)) return value.map(normalizeMediaUrls);
+  const out = {};
+  for (const [k, v] of Object.entries(value)) {
+    if ((k === 'cover_image' || k === 'avatar') && typeof v === 'string') {
+      out[k] = resolveAssetUrl(v);
+    } else if (v && typeof v === 'object') {
+      out[k] = normalizeMediaUrls(v);
+    } else {
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
 export function getAuthToken() {
   return localStorage.getItem(TOKEN_KEY) || '';
 }
@@ -20,7 +50,11 @@ export function getCurrentUser() {
     const raw = localStorage.getItem(USER_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return { ...parsed, role: normalizeRole(parsed.role) };
+    return {
+      ...parsed,
+      avatar: resolveAssetUrl(parsed.avatar),
+      role: normalizeRole(parsed.role),
+    };
   } catch {
     return null;
   }
@@ -60,7 +94,7 @@ async function request(path, options = {}) {
     finalBody = JSON.stringify(body);
   }
 
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_ORIGIN}/api${path}`, {
     method,
     headers,
     body: finalBody,
@@ -91,7 +125,7 @@ async function request(path, options = {}) {
     throw err;
   }
 
-  return data;
+  return normalizeMediaUrls(data);
 }
 
 // ======================================================

@@ -237,6 +237,12 @@ Diagram perancangan sistem terbaru (format `.svg` & `.png` resolusi tinggi) ters
 
 ---
 
+## Deploy Cloud Gratis (Vercel + Render + TiDB Cloud)
+
+Untuk publikasi online gratis (Frontend React di **Vercel**, Backend Laravel Docker di **Render**, dan MySQL di **TiDB Cloud Serverless**), proyek ini sudah dilengkapi `Dockerfile`, `render.yaml`, dukungan `VITE_API_URL`, dan panduan langkah demi langkah di [docs/DEPLOY_GRATIS.md](docs/DEPLOY_GRATIS.md).
+
+---
+
 ## Skenario Singkat Pengujian Alur (Black Box)
 
 1. **Pengguna:** Daftar akun baru di `/login` (tab **Daftar Akun**) atau masuk via **Masuk dengan Google** → ajukan Artikel Seni baru di `/dashboard/art-articles/create` (termasuk upload gambar sampul) → pastikan statusnya `Menunggu Review` dan belum muncul di `/art-articles`.

@@ -9,6 +9,12 @@ use App\Http\Controllers\Api\PoemController;
 use App\Http\Controllers\Api\WriterController;
 use Illuminate\Support\Facades\Route;
 
+// Health Check Route
+Route::get('/health', fn () => response()->json([
+    'status' => 'ok',
+    'app' => config('app.name'),
+]));
+
 // Public Auth Routes
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
