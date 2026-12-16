@@ -237,9 +237,9 @@ Diagram perancangan sistem terbaru (format `.svg` & `.png` resolusi tinggi) ters
 
 ---
 
-## Deploy Cloud Gratis (Vercel + Render + TiDB Cloud)
+## Deploy Cloud Gratis (0 Kartu Kredit: Vercel Full-Stack + TiDB Cloud)
 
-Untuk publikasi online gratis (Frontend React di **Vercel**, Backend Laravel Docker di **Render**, dan MySQL di **TiDB Cloud Serverless**), proyek ini sudah dilengkapi `Dockerfile`, `render.yaml`, dukungan `VITE_API_URL`, dan panduan langkah demi langkah di [docs/DEPLOY_GRATIS.md](docs/DEPLOY_GRATIS.md).
+Untuk publikasi online gratis tanpa kartu kredit (**Frontend React + Backend Laravel API via `vercel-php` dalam 1 domain Vercel**, dan MySQL gratis di **TiDB Cloud Serverless**), proyek ini sudah dilengkapi `api/index.php`, `vercel.json`, `.vercelignore`, dan panduan langkah demi langkah di [docs/DEPLOY_GRATIS.md](docs/DEPLOY_GRATIS.md). *(Konfigurasi opsional `Dockerfile` & `render.yaml` juga tetap tersedia jika suatu saat memakai Render/Docker.)*
 
 ---
 

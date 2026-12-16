@@ -15,6 +15,11 @@ $app = new Illuminate\Foundation\Application(
     $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__)
 );
 
+$customStoragePath = $_ENV['APP_STORAGE'] ?? $_SERVER['APP_STORAGE'] ?? getenv('APP_STORAGE');
+if (is_string($customStoragePath) && $customStoragePath !== '') {
+    $app->useStoragePath($customStoragePath);
+}
+
 /*
 |--------------------------------------------------------------------------
 | Bind Important Interfaces

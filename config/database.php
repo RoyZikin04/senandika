@@ -59,7 +59,30 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                PDO::MYSQL_ATTR_SSL_CA => (static function () {
+                    $configured = env('MYSQL_ATTR_SSL_CA');
+                    if ($configured && $configured !== 'auto' && is_file($configured)) {
+                        return $configured;
+                    }
+                    $needsSsl = $configured === 'auto'
+                        || filter_var(env('DB_SSL', false), FILTER_VALIDATE_BOOLEAN)
+                        || str_contains((string) env('DB_HOST', ''), 'tidbcloud.com');
+                    if (! $needsSsl) {
+                        return null;
+                    }
+                    foreach ([
+                        '/etc/pki/tls/certs/ca-bundle.crt',
+                        '/etc/ssl/certs/ca-certificates.crt',
+                        '/etc/ssl/certs/ca-bundle.crt',
+                        'C:\\xampp\\apache\\bin\\curl-ca-bundle.crt',
+                        'C:\\xampp\\php\\extras\\ssl\\cacert.pem',
+                    ] as $candidate) {
+                        if (is_file($candidate)) {
+                            return $candidate;
+                        }
+                    }
+                    return null;
+                })(),
             ]) : [],
         ],
 
