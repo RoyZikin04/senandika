@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+  <defs>
+    <style>
+      .title { font: 700 21px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .h2 { font: 700 14.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+      .txt-sm { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .txt-xs { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .mono { font: 500 11px Consolas, "Courier New", monospace; fill: #1e293b; }
+      .mono-sm { font: 500 10.2px Consolas, "Courier New", monospace; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="760" fill="#ffffff"/>
+  <rect x="12" y="12" width="1096" height="736" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="46" text-anchor="middle" class="title">Activity Diagram — Registrasi Akun Pengguna</text>
+  <line x1="36" y1="62" x2="1084" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="40" y="82" width="520" height="640" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="40" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="300" y="106" text-anchor="middle" class="h2">Pengguna</text><rect x="560" y="82" width="520" height="640" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="560" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="820" y="106" text-anchor="middle" class="h2">Sistem (React &amp; Laravel API)</text><circle cx="300" cy="154" r="11" fill="#0f172a"/>
+    <rect x="170" y="196" width="260" height="44" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="214" text-anchor="middle" class="txt">Buka /login &amp; Pilih Tab</text><text x="300" y="230" text-anchor="middle" class="txt">&quot;Daftar Akun&quot;</text>
+  
+    <rect x="680" y="196" width="280" height="44" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="222" text-anchor="middle" class="txt">Tampilkan Form Registrasi</text>
+  
+    <rect x="160" y="280" width="280" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="300" text-anchor="middle" class="txt">Isi Nama, Email, Password</text><text x="300" y="316" text-anchor="middle" class="txt">&amp; Konfirmasi Password</text>
+  
+    <rect x="190" y="362" width="220" height="40" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="386" text-anchor="middle" class="txt">Klik Tombol &quot;Daftar&quot;</text>
+  
+    <rect x="670" y="357" width="300" height="50" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="378" text-anchor="middle" class="txt">POST /api/register</text><text x="820" y="394" text-anchor="middle" class="txt">(Validasi Field &amp; Email Unik)</text>
+  
+    <polygon points="820,438 916,474 820,510 724,474" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="471" text-anchor="middle" class="txt-sm">Data Valid &amp;</text><text x="820" y="485" text-anchor="middle" class="txt-sm">Email Belum Ada?</text>
+  
+    <rect x="175" y="452" width="250" height="44" rx="10" fill="#fff1f2" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="470" text-anchor="middle" class="txt">Tampilkan Pesan Error</text><text x="300" y="486" text-anchor="middle" class="txt">Validasi pada Form</text>
+  
+    <rect x="665" y="540" width="310" height="52" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="562" text-anchor="middle" class="txt">Hash Password (bcrypt) &amp; Simpan</text><text x="820" y="578" text-anchor="middle" class="txt">ke MySQL (role = &quot;pengguna&quot;)</text>
+  
+    <rect x="165" y="623" width="270" height="46" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="642" text-anchor="middle" class="txt">Tampilkan Pesan Sukses &amp;</text><text x="300" y="658" text-anchor="middle" class="txt">Arahkan ke Tab Login</text>
+  
+    <circle cx="300" cy="704" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="300" cy="704" r="7.5" fill="#0f172a"/>
+  
+    <path d="M 300 165 L 300 196" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 430 218 L 680 218" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 240 L 820 262 L 300 262 L 300 280" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 300 328 L 300 362" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 410 382 L 670 382" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 407 L 820 438" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 724 474 L 425 474" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="416" y="450" width="52" height="18" rx="4" fill="#ffffff"/><text x="442" y="463" text-anchor="middle" class="txt-sm">Tidak</text>
+  
+    <path d="M 175 474 L 125 474 L 125 304 L 160 304" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 510 L 820 540" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="831" y="514" width="34" height="18" rx="4" fill="#ffffff"/><text x="848" y="527" text-anchor="middle" class="txt-sm">Ya</text>
+  
+    <path d="M 820 592 L 820 646 L 435 646" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 300 669 L 300 691" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+</svg>

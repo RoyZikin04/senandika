@@ -225,14 +225,36 @@ npm.cmd run build
 
 ---
 
-## Dokumentasi Diagram UML (`docs/uml/`)
+## Dokumentasi Diagram UML, Flowchart & Database (`docs/uml/`)
 
-Diagram perancangan sistem terbaru (format `.svg` & `.png` resolusi tinggi) tersedia di folder `docs/uml/`:
+Seluruh **20 diagram** perancangan sistem untuk **BAB IV SKRIPSI** (format `.svg` vektor & `.png` resolusi 2x) tersedia di folder `docs/uml/`:
+
+### Flowchart & Use Case
+- `07_flowchart_sistem.png` — Flowchart Sistem Website RuangKata (3 Aktor & Pengunjung)
 - `01_use_case_diagram.png` — Use Case Diagram 3 Aktor (`Pengguna`, `Editor`, `Admin`)
-- `02_activity_login_oauth.png` — Activity Diagram Login Email & Google OAuth
-- `03_activity_kurasi_artikel_seni.png` — Activity Diagram Pengajuan & Kurasi Artikel Seni
+
+### Activity Diagram (12 Subbab Lengkap)
+- `08_activity_registrasi.png` — Activity Diagram Registrasi Akun
+- `02_activity_login_oauth.png` — Activity Diagram Login Email & Google OAuth 2.0
+- `09_activity_kelola_konten.png` — Activity Diagram Kelola Konten (Cerita & Artikel Seni)
+- `10_activity_kelola_kategori.png` — Activity Diagram Kelola Kategori (Admin)
+- `11_activity_kelola_profil.png` — Activity Diagram Kelola Profil & Avatar
+- `03_activity_kurasi_artikel_seni.png` — Activity Diagram Pemeriksaan/Kurasi Artikel Seni (Editor)
+- `12_activity_lihat_beranda.png` — Activity Diagram Lihat Halaman Beranda (`/`)
+- `13_activity_lihat_konten.png` — Activity Diagram Lihat Daftar Konten
+- `14_activity_lihat_detail_konten.png` — Activity Diagram Lihat Detail Konten & Mode Fokus
+- `15_activity_cari_konten.png` — Activity Diagram Cari Konten (Judul / Penulis)
+- `16_activity_cari_konten_kategori.png` — Activity Diagram Cari Konten Berdasarkan Kategori
+- `17_activity_interaksi_pengguna.png` — Activity Diagram Interaksi Pengguna (Like, Komentar & Follow)
+
+### Sequence Diagram
 - `04_sequence_kurasi_artikel_seni.png` — Sequence Diagram Pengajuan & Kurasi Artikel Seni
-- `05_erd_database.png` — Entity Relationship Diagram (12 Tabel MySQL `ruangkata`)
+- `18_sequence_login_oauth.png` — Sequence Diagram Autentikasi Email & Google OAuth 2.0
+- `19_sequence_kelola_interaksi.png` — Sequence Diagram Kelola Konten & Interaksi Pengguna
+
+### Perancangan Basis Data & Class Diagram
+- `05_erd_database.png` — Entity Relationship Diagram / ERD (12 Tabel MySQL `ruangkata`)
+- `20_relasi_antar_tabel.png` — Diagram Relasi Antar Tabel (Skema Fisik MySQL, PK/FK/UQ & ON DELETE)
 - `06_class_diagram.png` — Class Diagram Sistem RuangKata
 
 ---

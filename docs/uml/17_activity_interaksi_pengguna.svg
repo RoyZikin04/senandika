@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="820" viewBox="0 0 1220 820">
+  <defs>
+    <style>
+      .title { font: 700 21px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .h2 { font: 700 14.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+      .txt-sm { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .txt-xs { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .mono { font: 500 11px Consolas, "Courier New", monospace; fill: #1e293b; }
+      .mono-sm { font: 500 10.2px Consolas, "Courier New", monospace; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1220" height="820" fill="#ffffff"/>
+  <rect x="12" y="12" width="1196" height="796" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="610" y="46" text-anchor="middle" class="title">Activity Diagram — Interaksi Pengguna (Like, Komentar &amp; Follow)</text>
+  <line x1="36" y1="62" x2="1184" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="40" y="82" width="570" height="700" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="40" y="82" width="570" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="325" y="106" text-anchor="middle" class="h2">Pengguna</text><rect x="610" y="82" width="570" height="700" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="610" y="82" width="570" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="895" y="106" text-anchor="middle" class="h2">Sistem (React &amp; Laravel API)</text><circle cx="325" cy="152" r="11" fill="#0f172a"/>
+    <rect x="185" y="193" width="280" height="46" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="325" y="220" text-anchor="middle" class="txt">Buka Detail Konten / Daftar Penulis</text>
+  
+    <rect x="190" y="272" width="270" height="44" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="325" y="290" text-anchor="middle" class="txt">Klik Like, Tulis Komentar,</text><text x="325" y="306" text-anchor="middle" class="txt">atau Klik Ikuti Penulis</text>
+  
+    <polygon points="895,258 995,294 895,330 795,294" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="895" y="291" text-anchor="middle" class="txt-sm">Sudah Login</text><text x="895" y="305" text-anchor="middle" class="txt-sm">(Bearer Token)?</text>
+  
+    <rect x="195" y="368" width="260" height="44" rx="10" fill="#fff1f2" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="325" y="386" text-anchor="middle" class="txt">Redirect ke Halaman Login</text><text x="325" y="402" text-anchor="middle" class="txt">(/login)</text>
+  
+    <polygon points="895,382 997,420 895,458 793,420" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="895" y="417" text-anchor="middle" class="txt-sm">Jenis Aksi</text><text x="895" y="431" text-anchor="middle" class="txt-sm">Interaksi?</text>
+  
+    <rect x="624" y="506" width="156" height="56" rx="10" fill="#fef3c7" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="702" y="522" text-anchor="middle" class="txt">POST .../like</text><text x="702" y="538" text-anchor="middle" class="txt">Toggle likes /</text><text x="702" y="554" text-anchor="middle" class="txt">art_likes</text>
+  
+    <rect x="812" y="506" width="166" height="56" rx="10" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="895" y="522" text-anchor="middle" class="txt">POST .../comments</text><text x="895" y="538" text-anchor="middle" class="txt">Simpan comments /</text><text x="895" y="554" text-anchor="middle" class="txt">art_comments</text>
+  
+    <rect x="1011" y="506" width="154" height="56" rx="10" fill="#ede9fe" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="1088" y="522" text-anchor="middle" class="txt">POST .../follow</text><text x="1088" y="538" text-anchor="middle" class="txt">Toggle tabel</text><text x="1088" y="554" text-anchor="middle" class="txt">follows</text>
+  
+    <rect x="730" y="622" width="330" height="48" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="895" y="642" text-anchor="middle" class="txt">Simpan Perubahan ke MySQL &amp;</text><text x="895" y="658" text-anchor="middle" class="txt">Kembalikan JSON Data Terbaru</text>
+  
+    <rect x="185" y="622" width="280" height="48" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="325" y="642" text-anchor="middle" class="txt">Perbarui Jumlah Like, Daftar</text><text x="325" y="658" text-anchor="middle" class="txt">Komentar, atau Status Follow</text>
+  
+    <circle cx="325" cy="728" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="325" cy="728" r="7.5" fill="#0f172a"/>
+  
+    <path d="M 325 163 L 325 193" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 325 239 L 325 272" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 460 294 L 795 294" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 795 294 L 646 294 L 646 390 L 455 390" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="514" y="366" width="52" height="18" rx="4" fill="#ffffff"/><text x="540" y="379" text-anchor="middle" class="txt-sm">Tidak</text>
+  
+    <path d="M 325 412 L 325 560 L 160 560 L 160 728 L 312 728" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 895 330 L 895 382" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="906" y="345" width="34" height="18" rx="4" fill="#ffffff"/><text x="923" y="358" text-anchor="middle" class="txt-sm">Ya</text>
+  
+    <path d="M 793 420 L 702 420 L 702 506" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="701" y="452" width="42" height="18" rx="4" fill="#ffffff"/><text x="722" y="465" text-anchor="middle" class="txt-sm">Like</text>
+  
+    <path d="M 895 458 L 895 506" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="901" y="470" width="68" height="18" rx="4" fill="#ffffff"/><text x="935" y="483" text-anchor="middle" class="txt-sm">Komentar</text>
+  
+    <path d="M 997 420 L 1088 420 L 1088 506" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="1046" y="452" width="52" height="18" rx="4" fill="#ffffff"/><text x="1072" y="465" text-anchor="middle" class="txt-sm">Follow</text>
+  
+    <path d="M 702 562 L 702 646 L 730 646" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 895 562 L 895 622" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 1088 562 L 1088 646 L 1060 646" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 730 646 L 465 646" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 325 670 L 325 715" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+</svg>

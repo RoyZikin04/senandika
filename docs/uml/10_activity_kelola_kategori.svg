@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820">
+  <defs>
+    <style>
+      .title { font: 700 21px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .h2 { font: 700 14.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+      .txt-sm { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .txt-xs { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .mono { font: 500 11px Consolas, "Courier New", monospace; fill: #1e293b; }
+      .mono-sm { font: 500 10.2px Consolas, "Courier New", monospace; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#ffffff"/>
+  <rect x="12" y="12" width="1096" height="796" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="46" text-anchor="middle" class="title">Activity Diagram — Kelola Kategori Cerita &amp; Artikel Seni (Admin)</text>
+  <line x1="36" y1="62" x2="1084" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="40" y="82" width="520" height="700" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="40" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="300" y="106" text-anchor="middle" class="h2">Admin</text><rect x="560" y="82" width="520" height="700" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="560" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="820" y="106" text-anchor="middle" class="h2">Sistem (React &amp; Laravel API)</text><circle cx="300" cy="152" r="11" fill="#0f172a"/>
+    <rect x="180" y="192" width="240" height="44" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="218" text-anchor="middle" class="txt">Buka Panel Admin (/admin)</text>
+  
+    <rect x="675" y="191" width="290" height="46" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="210" text-anchor="middle" class="txt">Cek RoleMiddleware (admin)</text><text x="820" y="226" text-anchor="middle" class="txt">&amp; Muat Kategori Cerita / Seni</text>
+  
+    <rect x="165" y="280" width="270" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="300" text-anchor="middle" class="txt">Pilih Tab Kategori Cerita</text><text x="300" y="316" text-anchor="middle" class="txt">atau Kategori Artikel Seni</text>
+  
+    <polygon points="300,360 402,396 300,432 198,396" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="393" text-anchor="middle" class="txt-sm">Pilih Aksi</text><text x="300" y="407" text-anchor="middle" class="txt-sm">Kategori?</text>
+  
+    <rect x="175" y="472" width="250" height="44" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="498" text-anchor="middle" class="txt">Isi / Ubah Nama Kategori</text>
+  
+    <rect x="670" y="470" width="300" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="490" text-anchor="middle" class="txt">POST / PUT Kategori ke API</text><text x="820" y="506" text-anchor="middle" class="txt">(Validasi &amp; Generate Slug)</text>
+  
+    <polygon points="820,552 914,586 820,620 726,586" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="583" text-anchor="middle" class="txt-sm">Nama</text><text x="820" y="597" text-anchor="middle" class="txt-sm">Valid?</text>
+  
+    <rect x="185" y="565" width="230" height="42" rx="10" fill="#fff1f2" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="590" text-anchor="middle" class="txt">Tampilkan Pesan Error</text>
+  
+    <rect x="180" y="649" width="240" height="42" rx="10" fill="#fff1f2" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="674" text-anchor="middle" class="txt">Konfirmasi Hapus Kategori</text>
+  
+    <rect x="665" y="646" width="310" height="48" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="666" text-anchor="middle" class="txt">Simpan / Perbarui / Hapus pada</text><text x="820" y="682" text-anchor="middle" class="txt">categories / art_categories (MySQL)</text>
+  
+    <rect x="680" y="722" width="280" height="40" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="746" text-anchor="middle" class="txt">Perbarui Daftar Kategori di UI</text>
+  
+    <circle cx="300" cy="742" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="300" cy="742" r="7.5" fill="#0f172a"/>
+  
+    <path d="M 300 163 L 300 192" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 420 214 L 675 214" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 237 L 820 260 L 300 260 L 300 280" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 300 328 L 300 360" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 300 432 L 300 472" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="309" y="441" width="90" height="18" rx="4" fill="#ffffff"/><text x="354" y="454" text-anchor="middle" class="txt-sm">Tambah/Ubah</text>
+  
+    <path d="M 425 494 L 670 494" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 518 L 820 552" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 726 586 L 415 586" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="420" y="563" width="52" height="18" rx="4" fill="#ffffff"/><text x="446" y="576" text-anchor="middle" class="txt-sm">Tidak</text>
+  
+    <path d="M 185 586 L 140 586 L 140 494 L 175 494" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 620 L 820 646" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="831" y="623" width="34" height="18" rx="4" fill="#ffffff"/><text x="848" y="636" text-anchor="middle" class="txt-sm">Ya</text>
+  
+    <path d="M 198 396 L 114 396 L 114 670 L 180 670" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="127" y="525" width="50" height="18" rx="4" fill="#ffffff"/><text x="152" y="538" text-anchor="middle" class="txt-sm">Hapus</text>
+  
+    <path d="M 420 670 L 665 670" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 694 L 820 722" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 680 742 L 313 742" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+</svg>

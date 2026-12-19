@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680">
+  <defs>
+    <style>
+      .title { font: 700 21px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .h2 { font: 700 14.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+      .txt-sm { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .txt-xs { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .mono { font: 500 11px Consolas, "Courier New", monospace; fill: #1e293b; }
+      .mono-sm { font: 500 10.2px Consolas, "Courier New", monospace; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="680" fill="#ffffff"/>
+  <rect x="12" y="12" width="1096" height="656" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="46" text-anchor="middle" class="title">Activity Diagram — Lihat Halaman Beranda (/)</text>
+  <line x1="36" y1="62" x2="1084" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="40" y="82" width="520" height="560" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="40" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="300" y="106" text-anchor="middle" class="h2">Pengguna / Pengunjung</text><rect x="560" y="82" width="520" height="560" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="560" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="820" y="106" text-anchor="middle" class="h2">Sistem (React &amp; Laravel API)</text><circle cx="300" cy="152" r="11" fill="#0f172a"/>
+    <rect x="175" y="196" width="250" height="44" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="222" text-anchor="middle" class="txt">Akses Halaman Utama (/)</text>
+  
+    <rect x="670" y="194" width="300" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="214" text-anchor="middle" class="txt">Request GET /api/poems, /api/art-articles</text><text x="820" y="230" text-anchor="middle" class="txt">&amp; GET /api/writers dari MySQL</text>
+  
+    <polygon points="820,282 916,318 820,354 724,318" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="315" text-anchor="middle" class="txt-sm">Pengguna</text><text x="820" y="329" text-anchor="middle" class="txt-sm">Sudah Login?</text>
+  
+    <rect x="675" y="381" width="290" height="46" rx="10" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="400" text-anchor="middle" class="txt">Tambahkan Seksi Feed dari</text><text x="820" y="416" text-anchor="middle" class="txt">Penulis yang Diikuti (Following)</text>
+  
+    <rect x="665" y="462" width="310" height="48" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="482" text-anchor="middle" class="txt">Tampilkan Beranda: Artikel Seni Terkurasi,</text><text x="820" y="498" text-anchor="middle" class="txt">Cerita Terbaru, Populer &amp; Penulis</text>
+  
+    <rect x="170" y="464" width="260" height="44" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="482" text-anchor="middle" class="txt">Menjelajahi Kartu Konten</text><text x="300" y="498" text-anchor="middle" class="txt">pada Beranda</text>
+  
+    <circle cx="300" cy="578" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="300" cy="578" r="7.5" fill="#0f172a"/>
+  
+    <path d="M 300 163 L 300 196" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 425 218 L 670 218" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 242 L 820 282" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 354 L 820 381" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="831" y="357" width="34" height="18" rx="4" fill="#ffffff"/><text x="848" y="370" text-anchor="middle" class="txt-sm">Ya</text>
+  
+    <path d="M 820 427 L 820 462" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 916 318 L 1006 318 L 1006 486 L 975 486" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="938" y="295" width="52" height="18" rx="4" fill="#ffffff"/><text x="964" y="308" text-anchor="middle" class="txt-sm">Tidak</text>
+  
+    <path d="M 665 486 L 430 486" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 300 508 L 300 565" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+</svg>

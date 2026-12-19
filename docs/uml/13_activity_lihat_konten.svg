@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620">
+  <defs>
+    <style>
+      .title { font: 700 21px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .h2 { font: 700 14.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+      .txt-sm { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .txt-xs { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .mono { font: 500 11px Consolas, "Courier New", monospace; fill: #1e293b; }
+      .mono-sm { font: 500 10.2px Consolas, "Courier New", monospace; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="620" fill="#ffffff"/>
+  <rect x="12" y="12" width="1096" height="596" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="46" text-anchor="middle" class="title">Activity Diagram — Lihat Daftar Konten (Katalog Publik)</text>
+  <line x1="36" y1="62" x2="1084" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="40" y="82" width="520" height="500" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="40" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="300" y="106" text-anchor="middle" class="h2">Pengguna / Pengunjung</text><rect x="560" y="82" width="520" height="500" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="560" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="820" y="106" text-anchor="middle" class="h2">Sistem (React &amp; Laravel API)</text><circle cx="300" cy="154" r="11" fill="#0f172a"/>
+    <rect x="165" y="202" width="270" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="222" text-anchor="middle" class="txt">Pilih Menu Katalog pada Navbar:</text><text x="300" y="238" text-anchor="middle" class="txt">Cerita (/poems) / Artikel Seni</text>
+  
+    <polygon points="820,188 914,226 820,264 726,226" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="223" text-anchor="middle" class="txt-sm">Jenis Katalog</text><text x="820" y="237" text-anchor="middle" class="txt-sm">yang Dipilih?</text>
+  
+    <rect x="585" y="321" width="210" height="46" rx="10" fill="#fef3c7" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="690" y="340" text-anchor="middle" class="txt">GET /api/poems</text><text x="690" y="356" text-anchor="middle" class="txt">(status = published)</text>
+  
+    <rect x="843" y="321" width="210" height="46" rx="10" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="948" y="340" text-anchor="middle" class="txt">GET /api/art-articles</text><text x="948" y="356" text-anchor="middle" class="txt">(status = published)</text>
+  
+    <rect x="670" y="411" width="300" height="46" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="430" text-anchor="middle" class="txt">Ambil Data dari MySQL &amp;</text><text x="820" y="446" text-anchor="middle" class="txt">Susun Daftar Kartu Katalog</text>
+  
+    <rect x="170" y="412" width="260" height="44" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="430" text-anchor="middle" class="txt">Tampilkan Daftar Konten</text><text x="300" y="446" text-anchor="middle" class="txt">Publik (Grid Card)</text>
+  
+    <circle cx="300" cy="520" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="300" cy="520" r="7.5" fill="#0f172a"/>
+  
+    <path d="M 300 165 L 300 202" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 435 226 L 726 226" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 726 226 L 690 226 L 690 321" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="678" y="262" width="52" height="18" rx="4" fill="#ffffff"/><text x="704" y="275" text-anchor="middle" class="txt-sm">Cerita</text>
+  
+    <path d="M 914 226 L 948 226 L 948 321" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="910" y="262" width="76" height="18" rx="4" fill="#ffffff"/><text x="948" y="275" text-anchor="middle" class="txt-sm">Artikel Seni</text>
+  
+    <path d="M 690 367 L 690 411" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 948 367 L 948 411" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 670 434 L 430 434" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 300 456 L 300 507" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+</svg>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640">
+  <defs>
+    <style>
+      .title { font: 700 21px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .h2 { font: 700 14.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+      .txt-sm { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .txt-xs { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .mono { font: 500 11px Consolas, "Courier New", monospace; fill: #1e293b; }
+      .mono-sm { font: 500 10.2px Consolas, "Courier New", monospace; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="640" fill="#ffffff"/>
+  <rect x="12" y="12" width="1096" height="616" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="46" text-anchor="middle" class="title">Activity Diagram — Cari Konten (Judul / Penulis)</text>
+  <line x1="36" y1="62" x2="1084" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="40" y="82" width="520" height="520" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="40" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="300" y="106" text-anchor="middle" class="h2">Pengguna / Pengunjung</text><rect x="560" y="82" width="520" height="520" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="560" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="820" y="106" text-anchor="middle" class="h2">Sistem (React &amp; Laravel API)</text><circle cx="300" cy="152" r="11" fill="#0f172a"/>
+    <rect x="170" y="196" width="260" height="44" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="222" text-anchor="middle" class="txt">Buka Katalog Cerita / Artikel Seni</text>
+  
+    <rect x="160" y="275" width="280" height="46" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="294" text-anchor="middle" class="txt">Masukkan Kata Kunci Pencarian</text><text x="300" y="310" text-anchor="middle" class="txt">(Judul / Nama Penulis)</text>
+  
+    <rect x="675" y="274" width="290" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="294" text-anchor="middle" class="txt">Filter Data Konten Berdasarkan</text><text x="820" y="310" text-anchor="middle" class="txt">Kata Kunci (query search)</text>
+  
+    <polygon points="820,358 912,394 820,430 728,394" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="391" text-anchor="middle" class="txt-sm">Konten</text><text x="820" y="405" text-anchor="middle" class="txt-sm">Ditemukan?</text>
+  
+    <rect x="170" y="372" width="260" height="44" rx="10" fill="#fff1f2" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="390" text-anchor="middle" class="txt">Tampilkan Pesan</text><text x="300" y="406" text-anchor="middle" class="txt">&quot;Konten tidak ditemukan&quot;</text>
+  
+    <rect x="680" y="466" width="280" height="44" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="484" text-anchor="middle" class="txt">Tampilkan Daftar Konten</text><text x="820" y="500" text-anchor="middle" class="txt">yang Sesuai Kata Kunci</text>
+  
+    <circle cx="300" cy="548" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="300" cy="548" r="7.5" fill="#0f172a"/>
+  
+    <path d="M 300 163 L 300 196" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 300 240 L 300 275" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 440 298 L 675 298" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 322 L 820 358" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 728 394 L 430 394" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="426" y="371" width="52" height="18" rx="4" fill="#ffffff"/><text x="452" y="384" text-anchor="middle" class="txt-sm">Tidak</text>
+  
+    <path d="M 300 416 L 300 535" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 430 L 820 466" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="831" y="438" width="34" height="18" rx="4" fill="#ffffff"/><text x="848" y="451" text-anchor="middle" class="txt-sm">Ya</text>
+  
+    <path d="M 820 510 L 820 548 L 313 548" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+</svg>

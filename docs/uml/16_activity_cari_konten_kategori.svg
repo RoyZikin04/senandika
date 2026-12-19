@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680">
+  <defs>
+    <style>
+      .title { font: 700 21px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .h2 { font: 700 14.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+      .txt-sm { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .txt-xs { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .mono { font: 500 11px Consolas, "Courier New", monospace; fill: #1e293b; }
+      .mono-sm { font: 500 10.2px Consolas, "Courier New", monospace; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="680" fill="#ffffff"/>
+  <rect x="12" y="12" width="1096" height="656" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="46" text-anchor="middle" class="title">Activity Diagram — Cari Konten Berdasarkan Kategori</text>
+  <line x1="36" y1="62" x2="1084" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="40" y="82" width="520" height="560" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="40" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="300" y="106" text-anchor="middle" class="h2">Pengguna / Pengunjung</text><rect x="560" y="82" width="520" height="560" fill="#ffffff" stroke="#334155" stroke-width="1.5"/><rect x="560" y="82" width="520" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="820" y="106" text-anchor="middle" class="h2">Sistem (React &amp; Laravel API)</text><circle cx="300" cy="152" r="11" fill="#0f172a"/>
+    <rect x="170" y="196" width="260" height="44" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="222" text-anchor="middle" class="txt">Buka Katalog Cerita / Artikel Seni</text>
+  
+    <rect x="670" y="195" width="300" height="46" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="214" text-anchor="middle" class="txt">GET /api/categories atau</text><text x="820" y="230" text-anchor="middle" class="txt">GET /api/art-categories dari MySQL</text>
+  
+    <rect x="165" y="289" width="270" height="46" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="308" text-anchor="middle" class="txt">Pilih Salah Satu Chip / Dropdown</text><text x="300" y="324" text-anchor="middle" class="txt">Kategori yang Tersedia</text>
+  
+    <rect x="675" y="288" width="290" height="48" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="308" text-anchor="middle" class="txt">Filter Konten Berdasarkan</text><text x="820" y="324" text-anchor="middle" class="txt">category_id (status = published)</text>
+  
+    <polygon points="820,374 916,410 820,446 724,410" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="407" text-anchor="middle" class="txt-sm">Ada Konten</text><text x="820" y="421" text-anchor="middle" class="txt-sm">di Kategori Ini?</text>
+  
+    <rect x="170" y="388" width="260" height="44" rx="10" fill="#fff1f2" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="300" y="406" text-anchor="middle" class="txt">Tampilkan Pesan</text><text x="300" y="422" text-anchor="middle" class="txt">&quot;Belum ada karya di kategori ini&quot;</text>
+  
+    <rect x="680" y="484" width="280" height="44" rx="10" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="820" y="502" text-anchor="middle" class="txt">Tampilkan Daftar Karya</text><text x="820" y="518" text-anchor="middle" class="txt">Sesuai Kategori Terpilih</text>
+  
+    <circle cx="300" cy="578" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="300" cy="578" r="7.5" fill="#0f172a"/>
+  
+    <path d="M 300 163 L 300 196" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 430 218 L 670 218" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 241 L 820 268 L 300 268 L 300 289" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 435 312 L 675 312" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 336 L 820 374" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 724 410 L 430 410" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="424" y="387" width="52" height="18" rx="4" fill="#ffffff"/><text x="450" y="400" text-anchor="middle" class="txt-sm">Tidak</text>
+  
+    <path d="M 300 432 L 300 565" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 820 446 L 820 484" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="831" y="454" width="34" height="18" rx="4" fill="#ffffff"/><text x="848" y="467" text-anchor="middle" class="txt-sm">Ya</text>
+  
+    <path d="M 820 528 L 820 578 L 313 578" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+</svg>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="980" viewBox="0 0 1420 980">
+  <defs>
+    <style>
+      .title { font: 700 21px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .h2 { font: 700 14.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+      .txt-sm { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .txt-xs { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .mono { font: 500 11px Consolas, "Courier New", monospace; fill: #1e293b; }
+      .mono-sm { font: 500 10.2px Consolas, "Courier New", monospace; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1420" height="980" fill="#ffffff"/>
+  <rect x="12" y="12" width="1396" height="956" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="710" y="46" text-anchor="middle" class="title">Flowchart Sistem — Portal Cerita &amp; Artikel Seni RuangKata</text>
+  <line x1="36" y1="62" x2="1384" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+  
+    <rect x="625" y="87" width="170" height="42" rx="21" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="710" y="113" text-anchor="middle" class="h3">MULAI</text>
+  
+    <polygon points="579,159 855,159 841,205 565,205" fill="#f0fdf4" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="710" y="178.25" text-anchor="middle" class="txt">Akses Website RuangKata</text><text x="710" y="193.75" text-anchor="middle" class="txt">(Beranda / Katalog Publik)</text>
+  
+    <rect x="560" y="234" width="300" height="48" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="710" y="254.25" text-anchor="middle" class="txt">Tampilkan Konten Terbit</text><text x="710" y="269.75" text-anchor="middle" class="txt">(Cerita, Artikel Seni &amp; Penulis)</text>
+  
+    <polygon points="710,314 820,354 710,394 600,354" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="710" y="351" text-anchor="middle" class="txt-sm">Sudah Login /</text><text x="710" y="365" text-anchor="middle" class="txt-sm">Ingin Login?</text>
+  
+    <polygon points="94,329 320,329 306,379 80,379" fill="#f0fdf4" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="200" y="350.25" text-anchor="middle" class="txt">Baca Detail, Cari, Filter</text><text x="200" y="365.75" text-anchor="middle" class="txt">Kategori &amp; Mode Fokus</text>
+  
+    <rect x="115" y="869" width="170" height="42" rx="21" fill="#fee2e2" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="200" y="895" text-anchor="middle" class="h3">SELESAI</text>
+  
+    <polygon points="579,424 855,424 841,472 565,472" fill="#f0fdf4" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="710" y="444.25" text-anchor="middle" class="txt">Registrasi / Login</text><text x="710" y="459.75" text-anchor="middle" class="txt">(Email &amp; Password / Google OAuth)</text>
+  
+    <polygon points="710,502 810,540 710,578 610,540" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="710" y="537" text-anchor="middle" class="txt-sm">Autentikasi</text><text x="710" y="551" text-anchor="middle" class="txt-sm">Valid?</text>
+  
+    <polygon points="969,518 1185,518 1171,562 955,562" fill="#fff1f2" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="1070" y="536.25" text-anchor="middle" class="txt">Tampilkan Pesan Error</text><text x="1070" y="551.75" text-anchor="middle" class="txt">Kredensial Tidak Valid</text>
+  
+    <polygon points="710,596 820,634 710,672 600,634" fill="#fffbeb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="710" y="631" text-anchor="middle" class="txt-sm">Cek Role Akun</text><text x="710" y="645" text-anchor="middle" class="txt-sm">(RBAC Server)</text>
+  
+    <rect x="235" y="699" width="260" height="86" rx="4" fill="#fef3c7" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="365" y="722.75" text-anchor="middle" class="txt">PENGGUNA (/dashboard)</text><text x="365" y="738.25" text-anchor="middle" class="txt">• Kelola Cerita (CRUD)</text><text x="365" y="753.75" text-anchor="middle" class="txt">• Ajukan Artikel Seni (pending)</text><text x="365" y="769.25" text-anchor="middle" class="txt">• Like, Komentar, Follow &amp; Profil</text>
+  
+    <rect x="577.5" y="699" width="265" height="86" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="710" y="722.75" text-anchor="middle" class="txt">EDITOR (/editor)</text><text x="710" y="738.25" text-anchor="middle" class="txt">• Review Artikel pending_review</text><text x="710" y="753.75" text-anchor="middle" class="txt">• Setujui / Minta Revisi (+ catatan)</text><text x="710" y="769.25" text-anchor="middle" class="txt">• Moderasi Cerita &amp; Terbitkan Seni</text>
+  
+    <rect x="957.5" y="699" width="275" height="86" rx="4" fill="#ede9fe" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="1095" y="722.75" text-anchor="middle" class="txt">ADMIN (/admin)</text><text x="1095" y="738.25" text-anchor="middle" class="txt">• Kelola User &amp; Ubah Role Aktor</text><text x="1095" y="753.75" text-anchor="middle" class="txt">• Kelola Kategori Cerita &amp; Seni</text><text x="1095" y="769.25" text-anchor="middle" class="txt">• Seluruh Akses Kurasi Editor</text>
+  
+    <rect x="560" y="817" width="300" height="38" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="710" y="840" text-anchor="middle" class="txt">Simpan / Perbarui Data ke MySQL</text>
+  
+    <rect x="625" y="889" width="170" height="42" rx="21" fill="#fee2e2" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="710" y="915" text-anchor="middle" class="h3">SELESAI</text>
+  
+    <path d="M 710 129 L 710 159" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 710 205 L 710 234" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 710 282 L 710 314" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 600 354 L 320 354" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="432" y="331" width="56" height="18" rx="4" fill="#ffffff"/><text x="460" y="344" text-anchor="middle" class="txt-sm">Tidak</text>
+  
+    <path d="M 200 379 L 200 869" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 710 394 L 710 424" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="722" y="398" width="36" height="18" rx="4" fill="#ffffff"/><text x="740" y="411" text-anchor="middle" class="txt-sm">Ya</text>
+  
+    <path d="M 710 472 L 710 502" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 810 540 L 955 540" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="854" y="516" width="56" height="18" rx="4" fill="#ffffff"/><text x="882" y="529" text-anchor="middle" class="txt-sm">Tidak</text>
+  
+    <path d="M 1070 518 L 1070 448 L 855 448" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 710 578 L 710 596" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="720" y="576" width="36" height="18" rx="4" fill="#ffffff"/><text x="738" y="589" text-anchor="middle" class="txt-sm">Ya</text>
+  
+    <path d="M 600 634 L 365 634 L 365 699" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="461" y="611" width="78" height="18" rx="4" fill="#ffffff"/><text x="500" y="624" text-anchor="middle" class="txt-sm">pengguna</text>
+  
+    <path d="M 710 672 L 710 699" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="720" y="674" width="52" height="18" rx="4" fill="#ffffff"/><text x="746" y="687" text-anchor="middle" class="txt-sm">editor</text>
+  
+    <path d="M 820 634 L 1095 634 L 1095 699" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="911" y="611" width="58" height="18" rx="4" fill="#ffffff"/><text x="940" y="624" text-anchor="middle" class="txt-sm">admin</text>
+  
+    <path d="M 365 785 L 365 836 L 560 836" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 710 785 L 710 817" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 1095 785 L 1095 836 L 860 836" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  
+    <path d="M 710 855 L 710 889" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+  <rect x="46" y="110" width="235" height="145" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/><text x="62" y="132" class="h3">Keterangan Simbol</text><rect x="62" y="144" width="38" height="16" rx="8" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.2"/><text x="112" y="156" class="txt-sm">Terminator (Mulai/Selesai)</text><polygon points="68,170 100,170 94,186 62,186" fill="#f0fdf4" stroke="#1e293b" stroke-width="1.2"/><text x="112" y="182" class="txt-sm">Input / Output (I/O)</text><rect x="62" y="196" width="38" height="16" rx="3" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/><text x="112" y="208" class="txt-sm">Proses Sistem</text><polygon points="81,220 100,231 81,242 62,231" fill="#fffbeb" stroke="#1e293b" stroke-width="1.2"/><text x="112" y="235" class="txt-sm">Keputusan (Decision)</text>
+</svg>
